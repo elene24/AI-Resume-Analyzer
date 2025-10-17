@@ -14,14 +14,16 @@ AI Resume Analyzer is a web application that uses AI to rank and score resumes a
 
 ## Team Members
 
-| Name | Role | Email | GitHub |
-|------|------|-------|--------|
-| Alice Smith | Backend Lead | alice@example.com | [aliceGH](https://github.com/aliceGH) |
-| Bob Johnson | Frontend Lead | bob@example.com | [bobGH](https://github.com/bobGH) |
-| Carol Lee | AI & Data Lead | carol@example.com | [carolGH](https://github.com/carolGH) |
-| David Kim | Project Manager | david@example.com | [davidGH](https://github.com/davidGH) |
+| Name | Email | GitHub Username | Primary Role |
+|------|-------|-----------------|--------------|
+| **Nini Mikadze** | Mikadze.Nini@kiu.edu.ge | @Ninii11 | Project Manager & Frontend Developer |
+| **Mamuka Lomjaria** | Lomjaria.Mamuka@kiu.edu.ge | @mamukalomjaria | AI Integration & Model Development |
+| **Elene Margalitadze** | Margalitadze.Elene@kiu.edu.ge | @elene24 | Backend Developer |
+| **Mikheil Dumbadze** | Dumbadze.Mikheil@kiu.edu.ge | @MikheilDumbadze | Data Engineer & API Specialist |
+| **Anna Phartladze** | Phartladze.Anna@kiu.edu.ge | @AnnaPhartladze | UI/UX Designer & Documentation Lead |
 
-**Team Name:** ResumeRangers  
+---
+**Team Name:** RoboSapiens  
 **Project Title:** AI Resume Analyzer  
 
 ---
