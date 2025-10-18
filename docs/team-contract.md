@@ -242,7 +242,7 @@ This contract can be amended with:
 By signing below, we agree to uphold this contract and work together professionally and respectfully.
 
 **Nini Mikadze**  
-Signature: ___________________________  Date: 17/10/2025  
+Signature: ______Nini Mikadze______  Date: 17/10/2025  
 
 **Mamuka Lomjaria**  
 Signature: Mamuka Lomjaria  Date: 17/10/2025  
