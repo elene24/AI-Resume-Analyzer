@@ -104,6 +104,4 @@ Maintained by: Team AI Innovators
 Last Updated: October 17, 2025
 
 
-✅ This version has **real runnable shell commands for backend/venv**, **JSON for frontend**, and **`.env` example** all combined in one Markdown file.  
 
-If you want, I can also **make a ready-to-download `setup.md` file** so you can commit it directly to your `docs/` folder. Do you want me to do that?
