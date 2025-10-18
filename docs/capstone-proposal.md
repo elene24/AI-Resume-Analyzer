@@ -275,5 +275,5 @@ See [docs/team-contract.md](./team-contract.md) for details.
 | Date | Author | Changes |
 |------|--------|----------|
 | Oct 17, 2025 | Nini Mikadze | Initial draft |
-| Oct 17, 2025 | Team SmartHire AI | Final review and submission |
+| Oct 17, 2025 | Team Robosapiens | Final review and submission |
 
