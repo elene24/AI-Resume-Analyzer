@@ -245,7 +245,7 @@ By signing below, we agree to uphold this contract and work together professiona
 Signature: ___________________________  Date: 17/10/2025  
 
 **Mamuka Lomjaria**  
-Signature: ___________________________  Date: 17/10/2025  
+Signature: Mamuka Lomjaria  Date: 17/10/2025  
 
 **Elene Margalitadze**  
 Signature: ___________________________  Date: 17/10/2025  
