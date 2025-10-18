@@ -1,289 +1,222 @@
-
-# IRB Light Guide & Checklist
-
-**For Week 2 Lab | Building AI-Powered Applications**  
-**Project:** AI Resume Analyzer – Ranks resumes against a job description
-
----
-
-## What is This?
-
-**IRB** = Institutional Review Board
-
-For full research studies, you'd need formal IRB approval. But since this is a **course project** with limited user testing, we use a simplified "IRB Light" checklist to ensure you're treating users ethically and following data protection rules.
-
-**Required if:** Your project involves any interaction with human participants (user testing, interviews, surveys, data collection).
+# IRB Light Checklist  
+**Project:** SmartHire AI – Intelligent Resume-Job Matching Assistant  
+**Course:** Building AI-Powered Applications  
+**Team:** Nini Mikadze, Mamuka Lomjaria, Elene Margalitadze, Mikheil Dumbadze, Anna Phartladze  
+**Date:** October 17, 2025  
 
 ---
 
-## Do You Need This?
+## Participant Information
 
-Answer these questions:
+**1. Who are your participants?**  
+☑️ Adults (18+)  
+⚠️ No minors or vulnerable populations
 
-- [ ] Will you ask people to test your AI Resume Analyzer?
-- [ ] Will you interview users about their experience with resumes or job applications?
-- [ ] Will you collect any data from users (even anonymized)?
-- [ ] Will you observe people using your system?
-- [ ] Will you send surveys or questionnaires?
+**2. How many participants?**  
+Estimated total: **10 participants (5 HR recruiters, 5 university students)**
 
-**If you checked ANY box above → Complete this checklist and submit with your proposal**  
-**If your project is purely technical with no human subjects → You can skip this**
+**3. How will you recruit them?**  
+☑️ Friends, classmates, and professional acquaintances (disclosed in consent)  
+☑️ Voluntary participation through personal invitations  
 
----
+**4. Is participation voluntary?**  
+☑️ Yes — participants can withdraw at any time, without penalty.
 
-## Core Principles
-
-Your user research must follow these principles:
-
-### 1. Informed Consent
-- Users must know what they're participating in
-- Users must know how their data will be used
-- Users can withdraw at any time without penalty
-
-### 2. Privacy & Confidentiality
-- Don't collect more data than you need
-- Anonymize user resumes and feedback
-- Store data securely
-- Delete data when done
-
-### 3. Do No Harm
-- Don't deceive participants
-- Don't expose them to risks
-- Don't pressure them to participate
-
-### 4. Respect Autonomy
-- Participation is voluntary
-- Users can skip questions or tasks
-- Users can withdraw at any time
+**5. Will participants be compensated?**  
+☑️ Small gift (coffee gift card, ~$10 value)  
+⚠️ Compensation is modest and not coercive.
 
 ---
 
-## IRB Light Checklist
+## Data Collection
 
-Complete this and submit as `docs/irb-checklist.md` with your proposal.
+**6. What data will you collect?**  
+☑️ Survey responses (feedback form)  
+☑️ Interview responses (brief post-test discussion)  
+☑️ Usage analytics (task completion time, success rate)  
+☑️ System logs (non-identifiable errors, performance metrics)
 
----
+**7. Will you collect any sensitive information?**  
+❌ No — only anonymized IDs and non-personal interaction data.  
+⚠️ No names, emails, demographic, or identifying info will be stored.
 
-### Participant Information
+**8. How will you protect participant privacy?**  
+☑️ Assign anonymous participant IDs (P1, P2, etc.)  
+☑️ No personally identifiable data collected  
+☑️ Store data in password-protected folder accessible only to team  
+☑️ Aggregate results in reports (no individual quotes without anonymization)
 
-**1. Who are your participants?**
-- [ ] Adults (18+)
-- [ ] Minors (under 18) ⚠️ Requires special care - consult instructor
-- [ ] Vulnerable populations (e.g., patients, prisoners) ⚠️ Requires full IRB - not suitable for this course
+**9. Where will you store the data?**  
+☑️ Password-protected Google Drive folder (shared only with team)  
+☑️ Backed up in encrypted local storage if needed  
+⚠️ No raw user data will be stored in public GitHub repository.
 
-**2. How many participants?**
-- Estimated total: [e.g., 5-10 participants]
-
-**3. How will you recruit them?**
-- [ ] Friends and classmates (disclosed in consent)
-- [ ] Social media or online communities
-- [ ] Instructor-provided participant pool
-- [ ] Other: [describe]
-
-**4. Is participation voluntary?**
-- [ ] Yes, and participants can withdraw at any time
-
-**5. Will participants be compensated?**
-- [ ] No compensation
-- [ ] Small gift (e.g., coffee gift card, ~$10)
-- [ ] Course credit (if instructor-approved)
-- [ ] Other: [describe]
+**10. How long will you keep the data?**  
+☑️ Until end of semester, then deleted permanently.
 
 ---
 
-### Data Collection
+## Informed Consent
 
-**6. What data will you collect?**
+**11. How will you obtain consent?**  
+☑️ Digital consent form (checkbox + timestamp before participation)
 
-Check all that apply:
-- [ ] Resume files (PDF, DOCX)
-- [ ] User input for job description
-- [ ] Survey or interview responses
-- [ ] Usage analytics (time taken, actions performed)
-- [ ] System logs (errors, performance)
-- [ ] Feedback ratings/comments
-- [ ] Other: [describe]
+**12. Will you use the consent template provided?**  
+☑️ Yes — adapted for SmartHire AI study.
 
-**7. Will you collect any sensitive information?**
-
-⚠️ If you check ANY of these, you likely need full IRB approval. Consult instructor immediately.
-
-- [ ] Full names in resumes
-- [ ] Email addresses or contact info
-- [ ] Demographics beyond basic info
-- [ ] Employment history sensitive details
-- [ ] Financial information
-- [ ] Anything that could identify individuals
-
-**8. How will you protect participant privacy?**
-- [ ] Assign anonymous participant IDs (P1, P2, etc.)
-- [ ] Strip identifying info from resumes before storage
-- [ ] Store data in password-protected folder
-- [ ] Aggregate data in reports
-- [ ] Delete sensitive info after testing
-
-**9. Where will you store the data?**
-- [ ] Password-protected Google Drive folder (shared only with team)
-- [ ] Encrypted local storage
-- [ ] KIU-approved storage system
-- [ ] Other: [describe]
-
-**10. How long will you keep the data?**
-- [ ] Until end of semester, then delete
-- [ ] Permanently, but anonymized
-- [ ] Other: [describe]
+**13. What will you tell participants?**  
+- Purpose: To test SmartHire AI’s ability to match resumes with job descriptions  
+- Tasks: Upload a resume, review similarity scores, and provide short feedback  
+- Duration: ~20–30 minutes  
+- Data collected: System interaction logs and feedback survey  
+- Privacy: All data anonymized and deleted after semester  
+- Voluntary: Participants may stop or withdraw any time  
+- Contacts:  
+  - Research team: smarthire.ai.team@example.com  
+  - Instructor: Zeshan.ahmad@kiu.edu.ge  
 
 ---
 
-### Informed Consent
+## Risks & Benefits
 
-**11. How will you obtain consent?**
-- [ ] Written consent form (signed before participation)
-- [ ] Digital consent form (checkbox + timestamp)
-- [ ] Verbal consent (recorded)
+**14. Are there any risks to participants?**  
+- Minimal risks only:  
+  - Time/inconvenience (~30 min)  
+  - Possible minor frustration if the system malfunctions  
 
-**12. Will you use the consent template provided?**
-- [ ] Yes, adapted to AI Resume Analyzer
-- [ ] No, using my own (attach to proposal)
+**15. How will you minimize risks?**  
+☑️ Provide clear instructions and expectations  
+☑️ Allow participants to stop anytime  
+☑️ Anonymize all collected data  
+☑️ Use secure, private storage  
+☑️ Test system functionality before user sessions  
 
-**13. What will you tell participants?**
-
-Consent form must include:
-- [ ] Purpose: Test AI Resume Analyzer
-- [ ] Tasks: Upload resumes, input job descriptions, provide feedback
-- [ ] Duration: Approx. 15-30 minutes
-- [ ] Data collected: Resume text, usage, feedback
-- [ ] Data use: Improve AI model and UI
-- [ ] Privacy measures: Anonymization and secure storage
-- [ ] Voluntary participation & withdrawal
-- [ ] Contact info for questions or complaints
+**16. What are the benefits to participants?**  
+☑️ Contribute to the development of a fair AI recruitment tool  
+☑️ Learn about AI-based hiring systems  
+☑️ Receive a small gift card as thanks  
 
 ---
 
-### Risks & Benefits
+## Deception & Disclosure
 
-**14. Are there any risks to participants?**
+**17. Will you deceive participants in any way?**  
+❌ No deception used.  
+All aspects of the system and data use are disclosed in advance.
 
-Common risks:
-- [ ] Minor frustration with AI rankings
-- [ ] Time investment (~30 minutes)
-- [ ] Privacy concerns if resumes contain personal info
-
-High-risk scenarios (require full IRB):
-- [ ] Sensitive personal data exposure
-- [ ] Discrimination or unfair assessment
-- [ ] Legal risk
-
-**15. How will you minimize risks?**
-- [ ] Anonymize resumes
-- [ ] Use dummy/test resumes for demo if possible
-- [ ] Explain procedures clearly
-- [ ] Allow participants to stop at any time
-- [ ] Delete all sensitive data after study
-
-**16. Benefits:**
-- [ ] Improve AI Resume Analyzer tool
-- [ ] Learn about AI-powered hiring tools
-- [ ] Influence future design
-- [ ] Receive small token (e.g., coffee gift card)
+**18. Will participants know they're being recorded?**  
+☑️ Yes — disclosed in the consent form.  
+(Screen interactions are logged but not screen-recorded.)
 
 ---
 
-### Deception & Disclosure
+## Special Populations
 
-**17. Will you deceive participants?**
-- [ ] No
+**19. Will any participants be:**  
+- Under 18? ❌ No  
+- Vulnerable group (patients, prisoners, etc.)? ❌ No  
+- Students under researcher authority? ❌ No  
+- Power relationship (boss/employee)? ❌ No  
 
-**18. Will participants know they're being recorded?**
-- [ ] Yes, disclosed in consent
-- [ ] N/A for usage analytics
-
----
-
-### Special Populations
-
-**19. Will any participants be:**
-- [ ] Under 18? ⚠️ Requires parental consent + instructor approval
-- [ ] Vulnerable group? ⚠️ Requires full IRB
-- [ ] Students under your supervision? ⚠️ Must ensure voluntary participation
+✅ No special populations — minimal-risk adult participants only.
 
 ---
 
-### Data Security
+## Data Security
 
-**20. Who has access to the raw data?**
-- [ ] Only team members
-- [ ] Team members + instructor
+**20. Who has access to the raw data?**  
+☑️ Only SmartHire AI team members  
+☑️ Instructor may review anonymized summaries
 
-**21. How will you ensure security?**
-- [ ] Password-protected folders
-- [ ] Encrypted storage
-- [ ] Limited access controls
+**21. How will you ensure data security?**  
+☑️ Password-protected and encrypted storage  
+☑️ Limited access (team-only)  
+☑️ No personal devices unless encrypted  
+☑️ Secure backups with same protections
 
-**22. What if data is compromised?**
-- [ ] Notify participants
-- [ ] Notify instructor
-- [ ] Document incident
-- [ ] Update security practices
-
----
-
-### Reporting & Publication
-
-**23. How will results be reported?**
-- [ ] Aggregate data only
-- [ ] Anonymized quotes
-- [ ] Case studies only with permission
-
-**24. Where will results be shared?**
-- [ ] Course demo/presentation
-- [ ] Project documentation
-- [ ] Course portfolio
-
-**25. Will participants’ identities be revealed?**
-- [ ] No
+**22. What will you do if data is compromised?**  
+☑️ Notify instructor immediately  
+☑️ Notify affected participants if identifiable info was involved (unlikely)  
+☑️ Document incident and update security practices  
 
 ---
 
-## Consent Template
+## Reporting & Publication
 
-**Study Title:** AI Resume Analyzer – Ranks resumes against a job description
+**23. How will you report results?**  
+☑️ Aggregate data only (average ratings, times, etc.)  
+☑️ Anonymized quotes if needed  
+☑️ Participant IDs used (P1–P10)
 
-**Researchers:** [Your Names], Kutaisi International University
+**24. Where will results be shared?**  
+☑️ Course presentation / Demo Day  
+☑️ Project documentation (GitHub – no raw data)  
+☑️ Course portfolio submission  
 
-**Purpose:** Test AI Resume Analyzer to improve ranking accuracy and user experience.
-
-**Tasks:** Upload resumes, input job descriptions, review AI ranking, provide feedback.
-
-**Data Collected:** Resume text, usage metrics, feedback.  
-**Not Collected:** Names, emails, or personal identifying information beyond anonymized IDs.
-
-**Privacy:** Data anonymized, stored securely, deleted after semester.
-
-**Voluntary Participation:** Participants may stop at any time without penalty.
-
-**Risks:** Minimal (time, minor frustration, privacy).  
-
-**Benefits:** Contribute to improving AI Resume Analyzer, provide feedback, small token if applicable.
-
-**Consent:**
-- [ ] I have read and understood the consent form  
-- [ ] I agree to participate  
-- [ ] I agree to data collection as described  
-
-**Participant Signature:** ______________________ **Date:** __________  
-
-**Or Digital Consent:** Click "I Agree" to participate.
+**25. Will participants’ identities be revealed anywhere?**  
+❌ No — all reports and demos will use anonymized data only.
 
 ---
 
-### Resources
+## Participant Consent Form
 
-- [OWASP AI Privacy Guidelines](https://owasp.org/www-project-ai-security-and-privacy-guide/)  
-- [GDPR Basics for Researchers](https://ico.org.uk/for-organisations/guide-to-data-protection/guide-to-the-general-data-protection-regulation-gdpr/)  
-- [ACM Code of Ethics](https://www.acm.org/code-of-ethics)  
-- [IEEE Ethics Guidelines](https://www.ieee.org/about/corporate/governance/p7-8.html)  
+**Study Title:** SmartHire AI – Intelligent Resume-Job Matching Assistant  
+**Researchers:** Nini Mikadze, Mamuka Lomjaria, Elene Margalitadze, Mikheil Dumbadze, Anna Phartladze (KIU University)  
 
-**Questions?** Email Zeshan.ahmad@kiu.edu.ge  
+**Purpose:**  
+We are developing SmartHire AI, an AI-powered tool that helps recruiters match resumes to job descriptions more efficiently. We are testing how accurately and fairly our system ranks candidate resumes.
 
-**Remember:** Ethical research protects participants and your project. Take it seriously.
+**What You’ll Do:**  
+You’ll upload a sample resume (yours or anonymized) and a job description, view the AI’s similarity ranking, and provide short feedback. This takes about 20–30 minutes.
+
+**Data Collection:**  
+We will collect:  
+- System interaction logs (e.g., similarity scores, task times)  
+- Your survey responses and optional feedback  
+
+We will NOT collect:  
+- Your name, email, or personal identifiers  
+- Sensitive personal or financial data  
+
+**Privacy:**  
+- Data anonymized and stored in a secure, password-protected folder  
+- Only research team has access  
+- Deleted at end of semester  
+
+**Voluntary Participation:**  
+- You may skip any question or task  
+- You may stop at any time without penalty  
+- You may request deletion of your data after participation  
+
+**Risks:**  
+- Minimal (time and possible frustration if system bugs occur)
+
+**Benefits:**  
+- Contribute to fair and efficient AI hiring tools  
+- Receive a small gift card (~$10)  
+
+**Questions or Concerns:**  
+- Research Team: smarthire.ai.team@example.com  
+- Instructor: Zeshan.ahmad@kiu.edu.ge  
+
+**Consent:**  
+☑️ I have read and understood this consent form  
+☑️ I agree to participate in this study  
+☑️ I agree to data collection as described  
+
+**Digital Consent:**  
+By clicking “I Agree” before starting, you consent to participate under the terms described above.
+
+---
+
+## Checklist Summary
+
+☑️ Determined that IRB Light applies (user testing involved)  
+☑️ Completed all sections of this checklist  
+☑️ Adapted consent form included  
+☑️ No minors, vulnerable populations, or sensitive data  
+☑️ Secure data storage plan in place  
+☑️ Data deleted after semester  
+☑️ Instructor approval required before user testing begins  
+
+---
