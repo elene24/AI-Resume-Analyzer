@@ -1,1 +1,23 @@
+Title,Body,Labels,Assignees
+[EPIC 1] Repository Setup,"As a team, we need a GitHub repository with proper structure so we can collaborate efficiently.",Setup,Nini
+Team Contract,"As a team, we want a clear team contract so everyone understands their roles and responsibilities.",Setup,Elene
+IRB Checklist,"As a researcher, I want an IRB Light Checklist so I can ethically collect user data.",Research,Mamuka
+Initial Project Backlog,"As a team, we want an initial backlog documented so we can track progress and plan sprints.",Setup,Anna
+Data Collection,"As a data engineer, I want to gather anonymized resumes and job descriptions to train and test the model.",Data,Mikheil
+Data Preprocessing,"As a developer, I want to clean and tokenize resume data for structured model input.",Data,Nini
+Remove Sensitive Data,"As a developer, I want to remove personal info (names, contacts) from resumes.",Data,Elene
+Train/Test Split,"As a data scientist, I want to split data into training/test sets for reproducibility.",Data,Mamuka
+Embedding Model,"As a data scientist, I want to implement an NLP model (BERT or OpenAI API) for similarity scoring.",Model,Mikheil
+Model Evaluation,"As a developer, I want to evaluate model accuracy with precision and recall metrics.",Model,Nini
+Experiment Logging,"As a researcher, I want to log all model versions and results for traceability.",Model,Mamuka
+Frontend Upload UI,"As a user, I want a simple web interface where I can upload resumes and job descriptions.",Frontend,Anna
+Similarity Score Display,"As a user, I want to see similarity scores and ranked matching skills.",Frontend,Mikheil
+Loading Feedback,"As a user, I want clear loading indicators during processing.",Frontend,Nini
+Backend API Endpoint,"As a developer, I want to build an API endpoint for similarity scoring.",Backend,Elene
+OpenAI Integration,"As a developer, I want to integrate OpenAI or Hugging Face API for NLP processing.",Backend,Mikheil
+Cloud Deployment,"As a developer, I want to deploy the app to a cloud platform (Render, Vercel, or Azure).",Backend,Nini
+User Testing,"As a researcher, I want to conduct a user test with 10 participants to collect feedback.",User Study,Mamuka
+Analyze Feedback,"As a researcher, I want to analyze user responses for usability and fairness insights.",User Study,Elene
+Final Report,"As a team, we want a final report summarizing outcomes and lessons learned.",Documentation,Nini
+Demo Presentation,"As a team, we want to present SmartHire AI during Demo Day.",Presentation,All
 
