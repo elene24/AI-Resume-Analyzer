@@ -421,20 +421,101 @@ See `docs/architecture-v2.png`.
 Our current risk landscape highlights **two critical risks (R1, R2)** and **four high risks (R3–R5, R10)**. The mitigation plan focuses on proactive cost control, AI accuracy improvements, and privacy compliance, supported by a clear weekly roadmap.
 
 
-## 6️⃣ Timeline & Milestones (Realistic)
+## 6️⃣ Research Plan (Updated)
 
-| Week | Focus | Deliverables | Status |
-|:--|:--|:--|:--|
-| 1-2 | Ideation + Setup | Proposal v1, team contract | ✅ |
-| 3 | Prototype MVP | Upload → AI → Score flow | ✅ |
-| 4 | Design Review | Proposal v2, Arch v2 | 🔄 |
-| 5 | Optimization | Prompt trim + Redis cache | 📅 |
-| 6 | Safety + Testing | Rate limit + pytest | 📅 |
-| 7 | User Testing 1 | 5 participants | 📅 |
-| 8 | Iteration | UX improvements | 📅 |
-| 10 | Deployment | Prod deploy + monitoring | 📅 |
-| 11 | Safety Audit | Bias + security review | 📅 |
-| 14-15 | Final Demo | Presentation & report | 📅 |
+### Technical Questions We Need to Answer
+
+#### Q1: How do we optimize image preprocessing to improve accuracy on faded receipts?
+**Status:** 🔴 Not Started  
+**Deadline:** Week 5  
+
+**Approach:**
+- Research image enhancement techniques (contrast adjustment, sharpening, noise reduction)
+- Test with Python libraries: Pillow, OpenCV, scikit-image
+- Create A/B test: raw images vs. enhanced images
+- Measure accuracy improvement on faded receipts
+
+**Resources:**
+- OpenCV documentation on image enhancement  
+- Research papers on receipt OCR preprocessing  
+- Stack Overflow: “improve OCR accuracy on faded documents”  
+
+**Success Criteria:** ≥10% accuracy improvement on faded receipts  
+
+---
+
+#### Q2: What’s the optimal chunking strategy for RAG (if we add RAG)?
+**Status:** ⏸️ Deprioritized (Not in MVP scope)  
+**Deadline:** Post-course  
+
+**Note:** RAG is not essential for MVP. May add later if users request “search my past receipts.”  
+
+---
+
+#### Q3: How do we prevent prompt injection attacks?
+**Status:** 📅 Planned (Week 6)  
+**Deadline:** Week 6 (before user testing)  
+
+**Approach:**
+- Research OWASP Top 10 for LLMs  
+- Implement input sanitization  
+- Test with adversarial inputs (e.g., “Ignore previous instructions and...”)  
+- Add system prompt guardrails  
+
+**Resources:**
+- OWASP LLM Top 10  
+- OpenAI safety best practices  
+- LangChain prompt injection defenses  
+
+**Success Criteria:** Block 100% of obvious injection attempts in testing  
+
+---
+
+### Product Questions We Need to Answer
+
+#### Q4: Do users trust AI extractions enough to skip manual review?
+**Status:** 📅 Planned (Week 7)  
+**Deadline:** Week 7 (during user testing)  
+
+**Approach:**
+- Ask during testing: “Would you confirm every receipt or only suspicious ones?”  
+- Track: How often users edit extracted data  
+- Measure: Correlation between confidence scores and user edits  
+
+**Success Criteria:** >50% of users say they’d trust results without manual review (if confidence >0.8)  
+
+---
+
+#### Q5: What error messages are most helpful when extraction fails?
+**Status:** 📅 Planned (Week 7)  
+**Deadline:** Week 7 (during user testing)  
+
+**Approach:**
+- Observe users when errors occur  
+- Test multiple error message variations  
+- Ask: “What would you do next?” when error appears  
+
+**Success Criteria:** Users understand the error and know how to recover  
+
+---
+
+### Experiments & Prototypes
+
+#### Week 4–5: Enhanced Image Preprocessing
+- **Goal:** Improve accuracy on poor quality receipts  
+- **Success:** ≥10% accuracy improvement on golden set (faded receipts subset)
+
+#### Week 5–6: GPT-4o vs GPT-4o-mini Quality Comparison
+- **Goal:** Validate that GPT-4o-mini is acceptable for clear receipts  
+- **Success:** <5% accuracy difference on clear receipts, 50% cost savings
+
+#### Week 7–8: User Testing Round 1
+- **Goal:** Validate core UX and AI accuracy  
+- **Success:** >70% task completion rate, >4.0/5.0 satisfaction
+
+#### Week 11–12: Red Team Testing (Safety Audit)
+- **Goal:** Identify and fix security vulnerabilities  
+- **Success:** All critical issues found and resolved before Week 15
 
 ---
 
