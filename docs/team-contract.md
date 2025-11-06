@@ -15,7 +15,7 @@
 | **Mamuka Lomjaria** | Lomjaria.Mamuka@kiu.edu.ge | @mamukalomjaria | AI Integration & Model Development |
 | **Elene Margalitadze** | Margalitadze.Elene@kiu.edu.ge | @elene24 | Backend Developer |
 | **Mikheil Dumbadze** | Dumbadze.Mikheil@kiu.edu.ge | @MikheilDumbadze | Data Engineer & API Specialist |
-| **Anna Phartladze** | Phartladze.Anna@kiu.edu.ge | @AnnaPhartladze | UI/UX Designer & Documentation Lead |
+| **Anna Phartladze** | Phartladze.Anna@kiu.edu.ge | @annapartladze | UI/UX Designer & Documentation Lead |
 
 ---
 
