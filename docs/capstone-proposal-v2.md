@@ -21,7 +21,11 @@
 ## 1️⃣ Problem Statement (Updated)
 
 ### Original (Week 2)
-> Recruiters spend hours reading resumes and manually comparing them to job descriptions to find qualified candidates.  
+>Recruiters and HR professionals spend countless hours manually reading resumes to find qualified candidates for job openings. Many resumes are poorly formatted, inconsistent, or too lengthy, making it difficult to identify key skills and qualifications efficiently. On the other hand, applicants struggle to tailor their resumes to match job descriptions effectively.
+
+Current solutions such as keyword-based filtering systems (ATS – Applicant Tracking Systems) are often too rigid, missing candidates with relevant but differently worded experience. These systems fail to understand context or semantic similarity between skills and requirements.
+
+This problem affects both job seekers and employers, leading to lost opportunities, bias, and inefficiency. An AI-powered solution can bridge this gap by using natural language processing (NLP) to analyze, understand, and compare resumes with job descriptions more accurately and fairly.
 
 ### Refined (Week 4)
 Modern HR teams and freelance recruiters receive hundreds of resumes per posting and waste significant time doing manual screening.  
