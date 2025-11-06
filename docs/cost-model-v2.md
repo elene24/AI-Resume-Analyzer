@@ -1,8 +1,8 @@
 # Token Usage & Cost Model (Version 2)
 
 **Project Name:** RoboSapiens Resume Intelligence  
-**Team Members:** [Names]  
-**Date:** Week 4, [Date]  
+**Team Members:** [ Anna Phartladze, Nini Mikadze, Elene Margalitadze, Mamuka Lomjaria, Mikheil Dumbadze]  
+**Date:** Week 4, [07/11/2025]  
 **Version:** 2.0
 
 ---
