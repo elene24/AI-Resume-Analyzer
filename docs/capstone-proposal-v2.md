@@ -112,8 +112,6 @@ By Week 15, success will be defined as delivering an AI-powered resume analyzer 
 
 ## 4️⃣ Technical Architecture (Updated)
 
-## 4. Technical Architecture (Updated)
-
 ### Architecture Evolution
 
 | Component | Week 2 Plan | Week 4 Reality | Why We Changed |
@@ -283,20 +281,145 @@ See `docs/architecture-v2.png`.
 
 ## 5️⃣ Risk Assessment (Updated)
 
-| ID | Risk | Likelihood | Impact | Status |
-|:--|:--|:--|:--|:--|
-| R1 | API cost overruns | High | High | Mitigating |
-| R2 | Accuracy < 85 % | Med | High | Monitoring |
-| R3 | Team availability issues | High | Med | Planned |
-| R4 | Poor resume formats | Med | Med | Noted |
-| R5 | Deployment failures | High | Med | Testing |
+### Risk Matrix
 
-**Mitigation Highlights**
-- R1 → Rate limit + cost dashboard + GPT-4o-mini default.  
-- R2 → Golden set + multi-pass verification + user review.  
-- R5 → Deploy staging on Railway early (Week 4).  
+| Risk ID | Risk | Likelihood | Impact | Severity | Status |
+|---|---|---|---|---|---|
+| R1 | API cost overruns | HIGH | HIGH | 🔴 CRITICAL | Mitigating |
+| R2 | Amount extraction accuracy <95% | MEDIUM | HIGH | 🔴 CRITICAL | Monitoring |
+| R3 | Team member unavailability | HIGH | MEDIUM | 🟡 HIGH | Planning |
+| R4 | Poor quality receipt photos | HIGH | MEDIUM | 🟡 HIGH | Not addressed |
+| R5 | No production deployment experience | HIGH | MEDIUM | 🟡 HIGH | In progress |
+| R6 | Scope creep | MEDIUM | MEDIUM | 🟢 MEDIUM | Controlled |
+| R7 | User adoption (no one uses it) | MEDIUM | MEDIUM | 🟢 MEDIUM | Validating |
+| R8 | Database performance at scale | LOW | MEDIUM | 🟢 MEDIUM | Not urgent |
+| R9 | Receipt image storage costs | LOW | LOW | ⚪ LOW | Monitoring |
+| R10 | Privacy/GDPR compliance gaps | MEDIUM | HIGH | 🟡 HIGH | Planning (Week 11) |
 
 ---
+
+### Critical Risks (Detailed)
+
+#### 🔴 Risk R1: API Cost Overruns
+
+**Description:** Without proper cost controls, API costs could exhaust semester budget in days.
+
+**Likelihood:** HIGH (60–80%)  
+**Impact:** HIGH (Blocks development and testing)  
+**Severity:** CRITICAL
+
+**Triggers:**
+- Inefficient prompts (too many tokens)
+- No caching for repeated queries
+- Testing without cost tracking
+- Batch processing without rate limits
+
+**Preventive Mitigation:**
+- ✅ DONE (Week 4): Set up cost tracking dashboard  
+- ✅ DONE (Week 4): Implement rate limiting (100 req/hour per user)  
+- ⏳ IN PROGRESS (Week 4): Switch to GPT-4o-mini for 80% of queries  
+- 📅 PLANNED (Week 5): Add Redis caching (40% cost reduction expected)  
+- 📅 PLANNED (Week 5): Optimize prompts (reduce from 500 to 200 tokens)  
+
+**Contingency Plan (If Risk Occurs):**
+- Immediate: Pause all non-essential API calls  
+- Week 5+: Switch to GPT-4o-mini exclusively, apply for OpenAI credits, reduce scope  
+
+**Monitoring:**
+- Daily cost dashboard (check every morning)  
+- Alert if daily cost >$5  
+- Weekly budget review in standup  
+
+**Owner:** Backend Lead  
+**Next Review:** Every Monday  
+
+---
+
+#### 🔴 Risk R2: Amount Extraction Accuracy <95%
+
+**Description:** If amount extraction is inaccurate, users could claim wrong tax deductions (legal liability).
+
+**Likelihood:** MEDIUM (40–60%)  
+**Impact:** HIGH (User trust destroyed, potential legal issues)  
+**Severity:** CRITICAL  
+
+**What We've Learned (Week 3–4):**
+- Tested on 10 receipts: 7/10 perfect, 2/10 off by pennies, 1/10 completely wrong (faded receipt)
+- Faded receipts are the biggest problem
+- Decimal point detection is fragile
+
+**Preventive Mitigation:**
+- ✅ DONE (Week 4): User confirmation workflow (manual review)
+- 📅 PLANNED (Week 5): Create golden set with 50 diverse receipts  
+- 📅 PLANNED (Week 6): Implement multi-pass verification (extract twice, compare)  
+- 📅 PLANNED (Week 6): Add image preprocessing (contrast enhancement)  
+- 📅 PLANNED (Week 7): Add confidence scoring (flag <0.8 for human review)  
+
+**Contingency Plan:**
+- If golden set shows <95%: add preprocessing, switch to GPT-4o exclusively, or hybrid OCR+LLM  
+- If production accuracy drops: add “Beta” warning, require review for amounts >$100  
+
+**Monitoring:**
+- Weekly regression tests on golden set  
+- Track user edit rates for amounts  
+- Dashboard for production accuracy  
+
+**Owner:** AI/ML Lead  
+**Next Review:** Week 5 (after golden set created)
+
+---
+
+### High Priority Risks (Summary)
+
+#### 🟡 R3: Team Member Unavailability
+- **Mitigation:** Cross-training (Week 4–5), buffer critical work, build schedule slack  
+- **Contingency:** Redistribute tasks, reduce scope  
+
+#### 🟡 R4: Poor Quality Receipt Photos
+- **Mitigation:** Add preprocessing (Week 6), guide users to “Take clear photos,” provide examples  
+- **Contingency:** Manual review, clear documentation of expected photo quality  
+
+#### 🟡 R5: No Production Deployment Experience
+- **Mitigation:** Deploy to staging NOW (Week 4), practice deployment, document process  
+- **Contingency:** Allocate extra time Week 13–14, instructor support  
+
+#### 🟡 R10: Privacy/GDPR Compliance
+- **Mitigation:** Review GDPR (Week 5), add data deletion (Week 6), privacy policy (Week 10)  
+- **Contingency:** Consult legal resources, limit data retention  
+
+---
+
+### Risk Mitigation Roadmap
+
+**Week 4 (This Week):**
+- ✅ Cost tracking dashboard (R1)  
+- ✅ Rate limiting (R1)  
+- ✅ User confirmation for amounts (R2)  
+- ⏳ Deploy to staging (R5)  
+- ⏳ Cross-training session (R3)  
+
+**Week 5–6:**
+- 📅 Create golden set (R2)  
+- 📅 Implement caching (R1)  
+- 📅 Image preprocessing (R4)  
+- 📅 Optimize prompts (R1)  
+- 📅 Review GDPR requirements (R10)  
+
+**Week 7–8:**
+- 📅 User testing (R7)  
+- 📅 Iterate based on feedback (R4, R7)  
+- 📅 Multi-pass verification (R2)  
+
+**Week 9–11:**
+- 📅 Buffer for midterms (R3)  
+- 📅 Safety audit (R10)  
+- 📅 Performance testing (R8)  
+
+---
+
+**Summary:**  
+Our current risk landscape highlights **two critical risks (R1, R2)** and **four high risks (R3–R5, R10)**. The mitigation plan focuses on proactive cost control, AI accuracy improvements, and privacy compliance, supported by a clear weekly roadmap.
+
 
 ## 6️⃣ Timeline & Milestones (Realistic)
 
