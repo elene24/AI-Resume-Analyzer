@@ -1,7 +1,7 @@
 # Team Health Check - Week 4
 
 **Team Name:** RoboSapiens  
-**Team Members:** Anna, Mari  
+**Team Members:** Anna Phartladze, Nini Mikadze, Elene Margalitadze, Mamuka Lomjaria, Mikheil Dumbadze
 **Date:** Week 4, Nov 2025
 
 ---
@@ -153,8 +153,11 @@
 
 ## ✅ Sign-Off
 
-- [ ] Anna  
-- [ ] Mari
+- [ ] Anna Phartladze
+- [ ] Nini Mikadze
+- [ ] Elene Margalitadze
+- [ ] Mamuka Lomjaria
+- [ ] Mikheil Dumbadze
 
 **Date Completed:** Week 4  
 **Next Check-In:** Week 6
