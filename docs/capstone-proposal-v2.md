@@ -55,8 +55,6 @@ Our AI Resume Analyzer uses LLM-based semantic matching to rank resumes against 
 
 ---
 
-## 3️⃣ Success Criteria (Quantitative)
-
 ## 3️⃣ Success Criteria (Updated & Measurable)
 
 This section defines **specific, measurable, achievable, and testable** success metrics across product performance, technical performance, and individual learning outcomes.
