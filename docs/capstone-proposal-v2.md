@@ -529,37 +529,254 @@ Our current risk landscape highlights **two critical risks (R1, R2)** and **four
 
 ---
 
-## 8️⃣ Technical Decisions Log
+## 7. User Study Plan (Updated)
 
-| Decision | Choice | Reason | Trade-off |
-|:--|:--|:--|:--|
-| Framework | FastAPI | Async + type safety | Smaller community |
-| DB | PostgreSQL + pgvector | Semantic search support | More setup |
-| Model | Hybrid GPT-4o / mini | Cost efficiency | Routing complexity |
-| Auth | Clerk | Quick OAuth integration | Vendor lock-in |
-| Deployment | Railway / Vercel | Free tier CI/CD | Less fine-grained control |
+### Research Ethics
 
----
+**Do we need IRB approval?**  
+✅ **No** — Our project qualifies for IRB exemption (educational, minimal risk, no sensitive data).
 
-## 9️⃣ Open Questions (Next Steps)
-
-1. Should we add explanation text generation (“why score = X”) using GPT-4o?  
-2. Best way to cache AI responses — Redis TTL or Postgres materialized view?  
-3. How to handle multi-page PDFs efficiently (token cost vs. accuracy)?  
-4. Which metrics matter most to users — speed or accuracy? (Validate Week 7.)  
+**IRB Light Checklist:**
+- Informed consent will be obtained (verbal consent via Zoom)
+- Participants can withdraw at any time
+- Data will be anonymized (Participant 1, Participant 2, etc.)
+- Recordings will be deleted after analysis (within 2 weeks)
+- No collection of sensitive personal information
+- Minimal risk to participants (just testing a receipt app)
 
 ---
 
-## 🔟 Summary of Changes from Week 2
-- 🎯 Problem statement now validated with 6 users.  
-- ⚙️ Architecture updated to real tech stack (FastAPI + pgvector).  
-- 📊 Added measurable success metrics (latency, accuracy, cost).  
-- 🚨 Expanded risk matrix + mitigation plan.  
-- 🧠 Documented Week 3-4 lessons and technical decisions.  
-- 📅 Timeline adjusted to realistic velocity.  
+### User Testing Round 1: Week 7
+
+**Participants:**
+- Sample size: 5 participants  
+- Criteria: Freelancers or small business owners who track expenses  
+- Recruitment: Facebook groups, LinkedIn, local coworking spaces, personal network  
+- Incentive: $25 Amazon gift card per participant  
+- Format: Remote (Zoom), 45 minutes per session  
+
+**Testing Goals:**
+1. Validate successful upload and processing of receipts  
+2. Measure perceived accuracy of AI extractions  
+3. Identify UX pain points and confusion  
+4. Assess user trust in AI results  
+5. Evaluate categorization feature usefulness  
+6. Gauge willingness to pay for product  
+
+**Testing Tasks:**
+1. Upload and process first receipt (5 min)  
+2. Review and confirm accuracy (3 min)  
+3. Categorize expense (3 min)  
+4. Batch upload multiple receipts (7 min)  
+5. Export data (3 min)  
+
+**Data Collection:**
+- Task completion rate per task  
+- Time on task  
+- Errors/confusion instances  
+- Think-aloud observations  
+- Post-task survey (10 questions)  
+- System Usability Scale (SUS) score  
+
+**Success Criteria:**
+- ≥70% task completion rate  
+- ≥4.0/5.0 average satisfaction  
+- ≥3 actionable UX insights  
+- Validation that users would pay $10–15/month  
+
+**Timeline:**
+- Days 1–2: Recruit participants  
+- Days 3–6: Conduct sessions  
+- Day 7: Analyze findings  
+
+**Deliverable:** User Testing Report (Week 7)
 
 ---
 
+### User Testing Round 2: Week 14
+
+**Participants:** 5 new participants  
+**Goal:** Validate improvements from Round 1  
+**Success Criteria:** >85% completion, >4.5/5 satisfaction  
+
+---
+
+## 8. Project Timeline & Milestones (Realistic)
+
+### Weekly Breakdown
+
+| Week | Focus | Deliverables | Owner | Status |
+|------|--------|--------------|--------|--------|
+| 1 | Setup | Team formation, initial ideas | All | ✅ Complete |
+| 2 | Planning | Proposal v1, team contract, environment | All | ✅ Complete |
+| 3 | Core Flow | Basic query → LLM → response | [Name] | ✅ Complete |
+| 4 | Design Review | Proposal v2, architecture v2, eval plan | All | 🔄 In Progress |
+| 5 | Retrieval (Skip) | RAG not needed for MVP | - | ⏸️ Deprioritized |
+| 5 | Optimization | Golden set, caching, prompt tuning | [Name] | 📅 Planned |
+| 6 | Safety | Validation, rate limiting, error handling | [Name] | 📅 Planned |
+| 7 | User Testing 1 | Feedback round (5 participants) | All | 📅 Planned |
+| 8 | Iteration | Apply feedback | All | 📅 Planned |
+| 9 | Midterm Exam | Reduced workload | All | 📅 Planned |
+| 10 | Deployment | Production deploy, CI/CD | [Name] | 📅 Planned |
+| 11 | Safety Audit | Red teaming, bias testing, privacy | All | 📅 Planned |
+| 12 | Evaluation | Regression on golden set | [Name] | 📅 Planned |
+| 13 | Production Polish | Fixes, optimization | All | 📅 Planned |
+| 14 | User Testing 2 | Final validation | All | 📅 Planned |
+| 15 | Final Demo | Presentation & case study | All | 📅 Planned |
+
+---
+
+### Major Milestones (Updated)
+
+✅ **Milestone 1: Proposal v1 (Week 2)** — COMPLETE  
+- Submitted: [Date]  
+- Points: 10/10  
+- Feedback: [Instructor summary]
+
+🔄 **Milestone 2: Design Review (Week 4)** — IN PROGRESS  
+- Due: [Date]  
+- Points: 5  
+- Deliverables: Proposal v2, architecture diagram, eval plan
+
+🎯 **Milestone 3: Safety & Evaluation Audit (Week 11)**  
+- Deliverables: Red team results, bias checks, golden set regression, telemetry plan
+
+🎯 **Milestone 4: Final Demo (Week 15)**  
+- Deliverables: Working app, CI/CD, public README, demo video, case study
+
+---
+
+### Dependency Map
+
+**Critical Path:**
+1. Week 4 – Finalize architecture  
+2. Week 5 – Create golden set  
+3. Week 6 – Implement features  
+4. Week 7 – Conduct user testing  
+5. Week 10 – Deploy production  
+6. Week 11 – Safety audit  
+7. Week 15 – Final demo
+
+**Parallel Tracks:**
+- Week 5–6: One on golden set, one on caching  
+- Week 7–8: One testing, one building  
+
+---
+
+### Backup Plan (Scope Cuts)
+
+**Priority 3 (Cut First):**
+- Batch uploads → single upload only  
+- Multiple export formats → CSV only  
+- Analytics → drop for MVP  
+- Email forwarding → post-course  
+
+**Priority 2 (Cut If Needed):**
+- Auto categorization → manual entry  
+- Image preprocessing → base GPT-4V only  
+
+**Priority 1 (Never Cut):**
+- Core upload/extraction  
+- Authentication  
+- Amount accuracy  
+- CSV export  
+- Safety mechanisms  
+
+---
+
+### Velocity Tracking
+
+**Week 3:** Planned 30h → Actual 25h → prototype done (30% debug overhead).  
+**Week 4:** Expect 20h real progress due to exams.
+
+**Weekly Capacity:**
+- Member 1: 12h  
+- Member 2: 10h  
+- Member 3: 15h  
+**Total:** ~37h/week  
+
+---
+
+## 9. Team Health & Collaboration (New Section)
+
+### What’s Working Well (Week 4)
+
+✅ **Communication:** Fast Slack responses, voice calls effective  
+✅ **Collaboration:** Pair programming 2x/week, consistent PRs  
+✅ **Ownership:** Clear roles, good balance, minimal conflicts  
+
+### What Needs Improvement
+
+⚠️ **Documentation:** Missing inline comments, incomplete setup guides  
+🔧 Fix: 2-hour doc sprint (Week 5)
+
+⚠️ **Testing:** Manual only; regressions slip through  
+🔧 Fix: Add pytest + coverage (Week 6)
+
+⚠️ **Workload Balance:** Member 2 overloaded near midterms  
+🔧 Fix: Cross-train + redistribute backend tasks (Week 5)
+
+---
+
+### Updated Team Contract
+
+**Meetings:** 2x/week (Wed 6–8pm, Sat 10–12) + async check-ins  
+**Roles:**  
+- Member 1 – Backend & Architecture  
+- Member 2 – Frontend & UX  
+- Member 3 – Testing & DevOps  
+
+**Decisions:** Majority vote for tech, unanimous for scope cuts  
+
+---
+
+### Risk Mitigation Plan (Team-Level)
+
+**Risk:** Member 2 unavailable midterms (Week 9)  
+**Mitigation:** Frontload key work, cross-train backend, buffer schedule  
+**Escalation:** If unresponsive 2+ weeks → redistribute → notify instructor  
+
+---
+
+## 10. Summary: Key Changes Since Week 2
+
+### Problem & Solution
+- ✅ Narrowed from “small biz” → freelancers (<$100K revenue)  
+- ✅ Validated via 6 interviews  
+- ✅ Refined MVP to essentials
+
+### Technical Architecture
+- ✅ Flask → FastAPI  
+- ✅ MongoDB → PostgreSQL  
+- ✅ Added GPT-4o-mini (cost-cutting)  
+- ✅ Added Cloudinary  
+- ✅ Deployed staging to Railway  
+
+### Success Metrics
+- ✅ Added measurable UX + latency targets  
+- ✅ Baseline testing metrics collected  
+- ✅ Cost tracking live (~$0.013/query)
+
+### Risk Management
+- ✅ Found 5 new risks from prototype  
+- ✅ Added controls (rate limits, dashboard)  
+- ✅ Mapped mitigation by week
+
+### Scope Adjustments
+- ❌ Dropped RAG (future)  
+- ❌ Dropped batch upload  
+- ✅ Kept categorization & extraction
+
+### Team Dynamics
+- ✅ 37h/week realistic capacity  
+- ✅ Added cross-training plan  
+- ✅ Adjusted meeting schedule  
+
+---
+
+**Document Version:** 2.0  
+**Last Updated:** [07/11/2025], Week 4  
+**Next Review:** Week 7 (after user testing)
 **Prepared by:** Team RoboSapiens   
 Kutaisi International University — Building AI-Powered Applications Course (Week 4)  
 **Next Review:** Week 7 – After User Testing Round 1
