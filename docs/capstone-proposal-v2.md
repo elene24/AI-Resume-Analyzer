@@ -57,15 +57,60 @@ Our AI Resume Analyzer uses LLM-based semantic matching to rank resumes against 
 
 ## 3️⃣ Success Criteria (Quantitative)
 
-| Metric | Target | Measurement | Baseline (Week 4) |
-|:--|:--|:--|:--|
-| AI matching accuracy | > 85 % | 50-resume golden set | ~75 % |
-| Response latency (P95) | < 3 s | Backend logs | ~4.5 s |
-| Cost per query | < $0.05 | API cost tracker | $0.013 |
-| User satisfaction | > 4.0 / 5 | Post-test survey | Not yet measured |
-| Task completion rate | > 70 % | User tests | Pending Week 7 |
+## 3️⃣ Success Criteria (Updated & Measurable)
+
+This section defines **specific, measurable, achievable, and testable** success metrics across product performance, technical performance, and individual learning outcomes.
 
 ---
+
+### 🧩 Product Success Metrics
+
+| Metric | Target (Week 15) | Measurement Method | Current Baseline (Week 4) |
+|:--|:--|:--|:--|
+| **Task Completion Rate** | > 70 % | User testing — % who complete core workflow without help | Not yet measured |
+| **Time to Complete Core Task** | < 3 minutes | Timed during user testing | Not yet measured |
+| **User Satisfaction (Post-Task)** | > 4.0 / 5.0 | Survey after Week 7 & 14 testing | Not yet measured |
+| **Would Recommend** | > 60 % | “Would you recommend to a friend?” survey | Not yet measured |
+| **Daily Active Users (DAU)** | ≥ 10 users | Analytics tracking | 3 users (team members) |
+
+---
+
+### ⚙️ Technical Success Metrics
+
+| Metric | Target | Measurement Method | Current Performance |
+|:--|:--|:--|:--|
+| **AI Accuracy** | > 85 % | Golden set (50 test cases) | ~ 75 % (tested on 10 cases) |
+| **Response Latency (P95)** | < 3 seconds | Backend logging | ~ 4.5 seconds |
+| **API Uptime** | > 99 % | Monitoring dashboard | Not yet deployed |
+| **Cost per Query** | < $ 0.05 | Cost tracking logs | ~ $ 0.013 (current, unoptimized) |
+| **Token Usage per Query** | < 1000 tokens | API response tracking | ~ 1300 tokens (can optimize) |
+
+---
+
+### 🎯 Learning Goals — Team Member Level
+
+| Team Member | Learning Goal | Success Criteria | Progress (Week 4) |
+|:--|:--|:--|:--|
+| **Nini Mikadze** | Build production-ready FastAPI backend | Deployed API with > 99 % uptime + proper error handling | Basic API working, not deployed |
+| **Mamuka Lomjaria** | Master AI model integration and embedding similarity | Achieve > 85 % accuracy on golden set using hybrid GPT-4o models | Prototype tested, needs optimization |
+| **Elene Margalitadze** | Implement database and pgvector search | Semantic search < 300 ms latency on 50 records | Completed basic pgvector setup |
+| **Mikheil Dumbadze** | Develop cost tracking + Redis cache | Reduce average cost/query < $ 0.05 | Cost logs in place, cache planned Week 5 |
+| **Anna Phartladze** | Lead UX/UI testing and evaluation | > 70 % task completion + > 4.0 avg satisfaction score | Not yet tested (user testing Week 7) |
+
+---
+
+### 💡 Why These Metrics Matter
+
+- **Task Completion > 70 %** → Confirms users can successfully finish core flow → validates UX.  
+- **Latency < 3 s** → Ensures smooth experience → prevents user drop-off.  
+- **Accuracy > 85 %** → Builds trust in AI results → drives adoption.  
+- **Cost < $ 0.05/query** → Keeps project financially sustainable.  
+- **Satisfaction > 4.0 / 5.0** → Indicates product quality and potential market fit.  
+
+---
+
+**Summary:**  
+By Week 15, success will be defined as delivering an AI-powered resume analyzer that users can complete tasks with > 70 % success rate, in < 3 minutes per task, with AI accuracy > 85 % and system latency < 3 seconds at a cost < $ 0.05 per query.
 
 ## 4️⃣ Technical Architecture (Actual Week 4 Build)
 
