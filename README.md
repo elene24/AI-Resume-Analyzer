@@ -60,6 +60,42 @@ npm install
 cp .env.example .env
 ```
 
+```
+├── docs/
+│   ├── week-5/
+│   │   ├── functions-spec.md
+│   │   ├── prd-full.md
+│   │   ├── pydantic-models.py
+│   │   ├── rag-strategy.md
+│   │   └── .gitkeep
+│   ├── architecture-v2.md
+│   ├── backlog-v2.md
+│   ├── capstone-proposal-v2.md
+│   ├── capstone-proposal.md
+│   ├── cost-model-v2.md
+│   ├── evaluation-plan-v2.md
+│   ├── feature-roadmap.md
+│   ├── irb-checklist.md
+│   ├── setup.md
+│   ├── team-contract.md
+│   └── team-health-week4.md
+│
+├── src/
+│   ├── .gitkeep
+│   ├── backend/
+│   ├── frontend/
+│   ├── scripts/
+│   └── tests/
+│       └── .gitkeep
+│
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── README.md
+└── requirements.txt
+```
+
+
 
 **Week 4 | Building AI-Powered Applications**
 
