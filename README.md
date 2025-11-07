@@ -93,5 +93,53 @@ All deliverables for Week 4 are stored in the `docs/` directory:
 All tasks fully implemented.
 
 ---
+# Week 5 — Deep Specification + Ready for Coding
 
+This week moves from “project vision + structure” to **implementation-level clarity**.  
+All documents produced here are inputs for real engineering + AI tooling.
+
+### Deliverables Included in Week 5 Folder
+| File | Purpose |
+|------|---------|
+| prd-full.md | 18 section full PRD with versions + setup steps |
+| rag-strategy.md | RAG decision, sources, embeddings, retrieval plan |
+| functions-spec.md | Detailed function calling spec for AI-to-system execution |
+| pydantic-models.py | Type-safe schemas aligned with function inputs & outputs |
+
+### Summary of Week 5 Focus
+- Translate concept → executable engineering specification
+- Lock API surface area (function calling spec)
+- Lock database / storage model shapes (pydantic models)
+- Decide how AI will access data context (RAG or no RAG)
+- Ensure new dev can onboard + code Day 1 based on doc only
+
+### Result of Week 5
+Week 5 ends with a fully specified system design that is now **code ready**.  
+Next steps (Week 6 onward) → start actual coding + test loop.
+prd-full.md
+Anna Partladze
+# Week 4 — Capstone Planning Deliverables
+
+This week was focused on defining clarity, scope, architecture direction and team alignment for our capstone product.
+
+### Deliverables Included in Week 4 Folder
+| File | Purpose |
+|------|---------|
+| capstone-proposal-v2.md | Updated problem statement + vision + value |
+| feature-roadmap.md | Pillars, MVP vs later feature split and timeline |
+| architecture-v2.png | System architecture high-level diagram |
+| architecture-explanation.md | Text explanation of architecture diagram |
+| evaluation-plan-v2.md | Metrics, evaluation dimensions and success criteria |
+| cost-model-v2.md | Cost forecast vs free tier usage plan |
+| backlog-v2.md | Prioritized backlog with P1/P2/P3 and done acceptance rules |
+| team-health-week4.md | Team check-in reflection and alignment report |
+
+### Summary of Week 4 Focus
+- Finalize WHAT problem we solve + WHY users care.
+- Define the boundary of MVP strictly.
+- Lock early macro architecture direction so week 5 does not pivot.
+- Identify evaluation KPIs and cost limits early before coding.
+
+### Result of Week 4
+Week 4 ends with a **locked scope, clear measurable success criteria, architecture direction, and backlog** ready to start Week 5 implementation planning.
 
