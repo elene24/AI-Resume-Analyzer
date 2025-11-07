@@ -6,7 +6,7 @@
 ---
 
 ## 📐 Architecture Diagram
-![Architecture v2](architecture-v2.png)
+![Architecture v2](architecture-v2-2.png)
 
 Required elements covered:
 - Components: Frontend, Backend, Resume Parser, Matching & Scoring, AI Orchestrator, DB, Object Storage, Cache (planned), Monitoring, Auth.
