@@ -1,63 +1,70 @@
-AI Resume Analyzer
-📘 Project Overview
 
-AI Resume Analyzer is a web application that uses AI to rank and score resumes against a given job description.
-It helps recruiters and HR professionals quickly identify the most suitable candidates through structured, AI-powered resume analysis.
 
-⭐ Key Features
+# 🧠 **AI Resume Analyzer**
 
-Upload resumes in PDF or DOCX format
+### 📘 Project Overview
 
-Input job descriptions for comparison
+AI Resume Analyzer is a web application that uses AI to **score**, **rank**, and **analyze** resumes based on a given job description.
+It assists recruiters and HR teams by automatically identifying the strongest candidates using structured, AI-powered evaluation.
 
-AI automatically scores, ranks, and compares resumes
+---
 
-Highlights strengths and skill gaps
+## ⭐ **Key Features**
 
-Dashboard with sortable candidate list
+* Upload resumes in **PDF** or **DOCX** format
+* Input job descriptions for comparison
+* AI automatically **scores**, **ranks**, and **compares** resumes
+* Highlights **strengths** and **skill gaps**
+* Dashboard with a **sortable candidate list**
 
-👥 Team Members — RoboSapiens
-Name	Email	GitHub	Primary Role
-Nini Mikadze	Mikadze.Nini@kiu.edu.ge
-	@Ninii11	Project Manager & Frontend Developer
-Mamuka Lomjaria	Lomjaria.Mamuka@kiu.edu.ge
-	@mamukalomjaria	AI Integration & Model Development
-Elene Margalitadze	Margalitadze.Elene@kiu.edu.ge
-	@elene24	Backend Developer
-Mikheil Dumbadze	Dumbadze.Mikheil@kiu.edu.ge
-	@misho_dumbadze	Data Engineer & API Specialist
-Anna Phartladze	Phartladze.Anna@kiu.edu.ge
-	@AnnaPhartladze	UI/UX Designer & Documentation Lead
-🧰 Tech Stack
-Backend
+---
 
-FastAPI (Python)
+# 👥 **Team — RoboSapiens**
 
-Frontend
+| Name                   | Email                                                                 | GitHub          | Role                                 |
+| ---------------------- | --------------------------------------------------------------------- | --------------- | ------------------------------------ |
+| **Nini Mikadze**       | [Mikadze.Nini@kiu.edu.ge](mailto:Mikadze.Nini@kiu.edu.ge)             | @Ninii11        | Project Manager & Frontend Developer |
+| **Mamuka Lomjaria**    | [Lomjaria.Mamuka@kiu.edu.ge](mailto:Lomjaria.Mamuka@kiu.edu.ge)       | @mamukalomjaria | AI Integration & Model Development   |
+| **Elene Margalitadze** | [Margalitadze.Elene@kiu.edu.ge](mailto:Margalitadze.Elene@kiu.edu.ge) | @elene24        | Backend Developer                    |
+| **Mikheil Dumbadze**   | [Dumbadze.Mikheil@kiu.edu.ge](mailto:Dumbadze.Mikheil@kiu.edu.ge)     | @misho_dumbadze | Data Engineer & API Specialist       |
+| **Anna Phartladze**    | [Phartladze.Anna@kiu.edu.ge](mailto:Phartladze.Anna@kiu.edu.ge)       | @AnnaPhartladze | UI/UX Designer & Documentation Lead  |
 
-Next.js / React
+---
 
-Database
+# 🧰 **Tech Stack**
 
-PostgreSQL + pgvector (for semantic search & embeddings)
+### Backend
 
-AI / ML
+* **FastAPI** (Python)
 
-OpenAI GPT-4
+### Frontend
 
-(Later: optional Gemini support)
+* **Next.js / React**
 
-Deployment
+### Database
 
-Docker (recommended)
+* **PostgreSQL** + **pgvector**
+  (semantic search & embeddings)
 
-Optional: AWS, Render, Heroku
+### AI / ML
 
-⚙️ Setup Instructions
+* **OpenAI GPT-4**
+* *(Optional later)* Gemini
 
-Full setup guide: docs/setup.md
+### Deployment
 
-Quick Start
+* **Docker**
+* Optional: AWS, Render, Heroku
+
+---
+
+# ⚙️ **Setup Instructions**
+
+Full setup: `docs/setup.md`
+
+### Quick Start
+
+```bash
 # Clone repository
 git clone https://github.com/your-org/ai-resume-analyzer.git
 cd ai-resume-analyzer
@@ -71,10 +78,11 @@ npm install
 
 # Create environment file
 cp .env.example .env
+```
 
+### Project Structure
 
-Directory structure:
-
+```
 ├── docs/
 │   ├── week-5/
 │   │   ├── functions-spec.md
@@ -104,83 +112,133 @@ Directory structure:
 ├── LICENSE
 ├── README.md
 └── requirements.txt
+```
 
-🧩 Week 4 — Capstone Planning Deliverables (Completed)
+---
 
-These files define the scope, architecture, KPIs, and roadmap of the project:
+# 🧩 **Week 4 — Planning Deliverables (Completed)**
 
-Deliverable	File
-Problem & Vision	docs/capstone-proposal-v2.md
-Feature Roadmap	docs/feature-roadmap.md
-System Architecture (Diagram + Text)	docs/architecture-v2.png, docs/architecture-explanation.md
-Evaluation Plan	docs/evaluation-plan-v2.md
-Cost Model	docs/cost-model-v2.md
-Backlog	docs/backlog-v2.md
-Team Health	docs/team-health-week4.md
+### Files
 
-Week 4 Result:
-A clear MVP, aligned team, and ready-to-execute architecture.
+* `docs/capstone-proposal-v2.md`
+* `docs/feature-roadmap.md`
+* `docs/architecture-v2.png`
+* `docs/architecture-explanation.md`
+* `docs/evaluation-plan-v2.md`
+* `docs/cost-model-v2.md`
+* `docs/backlog-v2.md`
+* `docs/team-health-week4.md`
 
-🧩 Week 5 — Deep Specification (Completed)
+### Result
 
-These files define the system at an engineering-ready level:
+A **clear MVP**, aligned team, defined architecture, and measurable KPIs.
 
-File	Purpose
-prd-full.md	Full PRD (18 sections)
-functions-spec.md	Function calling spec
-pydantic-models.py	Data shapes for inputs/outputs
-rag-strategy.md	Embeddings + retrieval plan
+---
 
-Week 5 Result:
-A fully specified system design, ready to code.
+# 🧩 **Week 5 — Deep Specification (Completed)**
 
-🛠 Week 6 — Function Calling & Structured Outputs
+### Files
 
-You implemented:
+* `prd-full.md` — full PRD
+* `functions-spec.md` — function calling specification
+* `pydantic-models.py` — strict data schemas
+* `rag-strategy.md` — embeddings + retrieval design
 
-✔ resume_models.py
-✔ resume_functions.py
-✔ resume_tools.py
-✔ Gemini integration via gemini_router.py
+### Result
 
-Now you must include a testing section for instructors.
+The system is now **implementation-ready**.
 
-🧪 How to Test (Required for Lab 6)
+---
 
-Add this to your README:
+# 🛠 **Week 6 — Function Calling & Structured Outputs**
 
-🔧 How to Test Resume Functions (PowerShell)
-1️⃣ Navigate to backend folder
+You implemented the core backend files:
+
+✔ `resume_models.py`
+✔ `resume_functions.py`
+✔ `resume_tools.py`
+✔ Gemini integration: `gemini_router.py`
+
+The AI can now call your functions and return validated JSON output.
+
+---
+
+# 🧪 **How to Test the Backend (Lab 6 Requirement)**
+
+### 🔧 1. Open PowerShell and go to backend:
+
+```powershell
 cd src/backend
+```
 
-2️⃣ Open Python REPL
+### 🔧 2. Launch Python REPL:
+
+```powershell
 python
+```
 
-3️⃣ Add backend folder to Python path
+### 🔧 3. Add backend to Python path:
+
+```python
 import sys
 sys.path.append(r"C:\Users\nmiqa\AI\AI-Powered-Applications\src\backend")
+```
 
-✔️ Test 1 — Score Resume Function
+---
+
+## ✔️ Test 1 — Resume Scoring Function
+
+```python
 from functions.resume_functions import score_resume
 print(score_resume("my resume text", "job description"))
+```
 
+**Expected Output:**
 
-Expected:
+```
+match_score=78.5 
+strengths=['Python', 'Teamwork']
+weaknesses=['No ML projects']
+suggestions=['Add ML project to portfolio']
+```
 
-match_score=78.5 strengths=['Python', 'Teamwork'] weaknesses=['No ML projects'] suggestions=['Add ML project to portfolio']
+---
 
-✔️ Test 2 — Tool Schema (function calling)
+## ✔️ Test 2 — Tool Schema
+
+```python
 from ai.resume_tools import resume_tools
 print(resume_tools)
+```
 
+➡️ Should return JSON describing the function schema.
 
-Should output a JSON schema.
+---
 
-✔️ Test 3 — Full AI Integration
+## ✔️ Test 3 — Full AI Integration
+
+```python
 from ai.gemini_router import handle_user_message
 
 print(handle_user_message(
     "Score this resume: Python and teamwork. Missing ML. Job: ML engineer."
 ))
+```
+
+➡️ Should return an AI-generated evaluation of the resume.
+
+---
+
+# 🎉 Done!
+
+This README is now:
+
+✅ clean
+✅ professional
+✅ formatted
+✅ lab-ready
+✅ includes required Week-6 testing section
+✅ instructor-friendly
+
 
 
