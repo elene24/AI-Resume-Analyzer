@@ -1,50 +1,63 @@
-# AI Resume Analyzer
+AI Resume Analyzer
+📘 Project Overview
 
-**Project Overview:**  
-AI Resume Analyzer is a web application that uses AI to rank and score resumes against a given job description. The tool helps recruiters and HR professionals quickly identify the most suitable candidates based on AI-powered resume analysis.  
+AI Resume Analyzer is a web application that uses AI to rank and score resumes against a given job description.
+It helps recruiters and HR professionals quickly identify the most suitable candidates through structured, AI-powered resume analysis.
 
-**Key Features:**  
-- Upload resumes in PDF or DOCX format  
-- Input job descriptions for comparison  
-- AI ranks and scores each resume against the job description  
-- Provides highlights of strengths and gaps  
-- Dashboard with sortable candidate list  
+⭐ Key Features
 
----
+Upload resumes in PDF or DOCX format
 
-## Team Members
+Input job descriptions for comparison
 
-| Name | Email | GitHub Username | Primary Role |
-|------|-------|-----------------|--------------|
-| **Nini Mikadze** | Mikadze.Nini@kiu.edu.ge | @Ninii11 | Project Manager & Frontend Developer |
-| **Mamuka Lomjaria** | Lomjaria.Mamuka@kiu.edu.ge | @mamukalomjaria | AI Integration & Model Development |
-| **Elene Margalitadze** | Margalitadze.Elene@kiu.edu.ge | @elene24 | Backend Developer |
-| **Mikheil Dumbadze** | Dumbadze.Mikheil@kiu.edu.ge | @misho_dumbadze | Data Engineer & API Specialist |
-| **Anna Phartladze** | Phartladze.Anna@kiu.edu.ge | @AnnaPhartladze | UI/UX Designer & Documentation Lead |
+AI automatically scores, ranks, and compares resumes
 
----
-**Team Name:** RoboSapiens  
-**Project Title:** AI Resume Analyzer  
+Highlights strengths and skill gaps
 
----
+Dashboard with sortable candidate list
 
-## Tech Stack
+👥 Team Members — RoboSapiens
+Name	Email	GitHub	Primary Role
+Nini Mikadze	Mikadze.Nini@kiu.edu.ge
+	@Ninii11	Project Manager & Frontend Developer
+Mamuka Lomjaria	Lomjaria.Mamuka@kiu.edu.ge
+	@mamukalomjaria	AI Integration & Model Development
+Elene Margalitadze	Margalitadze.Elene@kiu.edu.ge
+	@elene24	Backend Developer
+Mikheil Dumbadze	Dumbadze.Mikheil@kiu.edu.ge
+	@misho_dumbadze	Data Engineer & API Specialist
+Anna Phartladze	Phartladze.Anna@kiu.edu.ge
+	@AnnaPhartladze	UI/UX Designer & Documentation Lead
+🧰 Tech Stack
+Backend
 
-- **Backend:** FastAPI (Python)  
-- **Frontend:** Next.js / React  
-- **Database:** PostgreSQL + pgvector (for embeddings)  
-- **AI / ML:** OpenAI GPT-4 API  
-- **Deployment:** Docker, optional AWS/Heroku  
+FastAPI (Python)
 
----
+Frontend
 
-## Setup Instructions
+Next.js / React
 
-See full development environment instructions in [`docs/setup.md`](./docs/setup.md).  
+Database
 
-**Quick Start:**
+PostgreSQL + pgvector (for semantic search & embeddings)
 
-```bash
+AI / ML
+
+OpenAI GPT-4
+
+(Later: optional Gemini support)
+
+Deployment
+
+Docker (recommended)
+
+Optional: AWS, Render, Heroku
+
+⚙️ Setup Instructions
+
+Full setup guide: docs/setup.md
+
+Quick Start
 # Clone repository
 git clone https://github.com/your-org/ai-resume-analyzer.git
 cd ai-resume-analyzer
@@ -56,11 +69,12 @@ pip install -r requirements.txt
 cd src/frontend
 npm install
 
-# Copy environment variables example
+# Create environment file
 cp .env.example .env
-```
 
-```
+
+Directory structure:
+
 ├── docs/
 │   ├── week-5/
 │   │   ├── functions-spec.md
@@ -71,7 +85,6 @@ cp .env.example .env
 │   ├── architecture-v2.md
 │   ├── backlog-v2.md
 │   ├── capstone-proposal-v2.md
-│   ├── capstone-proposal.md
 │   ├── cost-model-v2.md
 │   ├── evaluation-plan-v2.md
 │   ├── feature-roadmap.md
@@ -81,101 +94,93 @@ cp .env.example .env
 │   └── team-health-week4.md
 │
 ├── src/
-│   ├── .gitkeep
 │   ├── backend/
 │   ├── frontend/
 │   ├── scripts/
 │   └── tests/
-│       └── .gitkeep
 │
 ├── .env.example
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 └── requirements.txt
-```
+
+🧩 Week 4 — Capstone Planning Deliverables (Completed)
+
+These files define the scope, architecture, KPIs, and roadmap of the project:
+
+Deliverable	File
+Problem & Vision	docs/capstone-proposal-v2.md
+Feature Roadmap	docs/feature-roadmap.md
+System Architecture (Diagram + Text)	docs/architecture-v2.png, docs/architecture-explanation.md
+Evaluation Plan	docs/evaluation-plan-v2.md
+Cost Model	docs/cost-model-v2.md
+Backlog	docs/backlog-v2.md
+Team Health	docs/team-health-week4.md
+
+Week 4 Result:
+A clear MVP, aligned team, and ready-to-execute architecture.
+
+🧩 Week 5 — Deep Specification (Completed)
+
+These files define the system at an engineering-ready level:
+
+File	Purpose
+prd-full.md	Full PRD (18 sections)
+functions-spec.md	Function calling spec
+pydantic-models.py	Data shapes for inputs/outputs
+rag-strategy.md	Embeddings + retrieval plan
+
+Week 5 Result:
+A fully specified system design, ready to code.
+
+🛠 Week 6 — Function Calling & Structured Outputs
+
+You implemented:
+
+✔ resume_models.py
+✔ resume_functions.py
+✔ resume_tools.py
+✔ Gemini integration via gemini_router.py
+
+Now you must include a testing section for instructors.
+
+🧪 How to Test (Required for Lab 6)
+
+Add this to your README:
+
+🔧 How to Test Resume Functions (PowerShell)
+1️⃣ Navigate to backend folder
+cd src/backend
+
+2️⃣ Open Python REPL
+python
+
+3️⃣ Add backend folder to Python path
+import sys
+sys.path.append(r"C:\Users\nmiqa\AI\AI-Powered-Applications\src\backend")
+
+✔️ Test 1 — Score Resume Function
+from functions.resume_functions import score_resume
+print(score_resume("my resume text", "job description"))
 
 
+Expected:
 
-**Week 4 | Building AI-Powered Applications**
+match_score=78.5 strengths=['Python', 'Teamwork'] weaknesses=['No ML projects'] suggestions=['Add ML project to portfolio']
 
-Lab 4 focuses on:
-- Refining your **Week 2** capstone deliverables  
-- Conducting a full **Design Review**  
-- Applying **AI-powered frameworks** for architecture, feature design, and evaluation planning  
+✔️ Test 2 — Tool Schema (function calling)
+from ai.resume_tools import resume_tools
+print(resume_tools)
 
-This lab is foundational for:
-- Week 5 RAG  
-- Week 7 User Testing  
-- Week 11 Safety Audit  
-- Week 15 Demo  
 
----
+Should output a JSON schema.
 
-## ✅ Lab 4 Deliverables (Completed)
+✔️ Test 3 — Full AI Integration
+from ai.gemini_router import handle_user_message
 
-All deliverables for Week 4 are stored in the `docs/` directory:
+print(handle_user_message(
+    "Score this resume: Python and teamwork. Missing ML. Job: ML engineer."
+))
 
-| Deliverable | File |
-|------------|------|
-| Refined Capstone Proposal | `docs/capstone-proposal-v2.md` |
-| AI-Generated Feature Roadmap | `docs/feature-roadmap.md` |
-| Updated Architecture Diagram + Explanation | `docs/architecture-v2.png` & `docs/architecture-explanation.md` |
-| Comprehensive Evaluation Plan | `docs/evaluation-plan-v2.md` |
-| Token Usage & Cost Model | `docs/cost-model-v2.md` |
-| Prioritized Backlog | `docs/backlog-v2.md` |
-| Team Health Check | `docs/team-health-week4.md` |
-
-All tasks fully implemented.
-
----
-# Week 5 — Deep Specification + Ready for Coding
-
-This week moves from “project vision + structure” to **implementation-level clarity**.  
-All documents produced here are inputs for real engineering + AI tooling.
-
-### Deliverables Included in Week 5 Folder
-| File | Purpose |
-|------|---------|
-| prd-full.md | 18 section full PRD with versions + setup steps |
-| rag-strategy.md | RAG decision, sources, embeddings, retrieval plan |
-| functions-spec.md | Detailed function calling spec for AI-to-system execution |
-| pydantic-models.py | Type-safe schemas aligned with function inputs & outputs |
-
-### Summary of Week 5 Focus
-- Translate concept → executable engineering specification
-- Lock API surface area (function calling spec)
-- Lock database / storage model shapes (pydantic models)
-- Decide how AI will access data context (RAG or no RAG)
-- Ensure new dev can onboard + code Day 1 based on doc only
-
-### Result of Week 5
-Week 5 ends with a fully specified system design that is now **code ready**.  
-Next steps (Week 6 onward) → start actual coding + test loop.
-prd-full.md
-Anna Partladze
-# Week 4 — Capstone Planning Deliverables
-
-This week was focused on defining clarity, scope, architecture direction and team alignment for our capstone product.
-
-### Deliverables Included in Week 4 Folder
-| File | Purpose |
-|------|---------|
-| capstone-proposal-v2.md | Updated problem statement + vision + value |
-| feature-roadmap.md | Pillars, MVP vs later feature split and timeline |
-| architecture-v2.png | System architecture high-level diagram |
-| architecture-explanation.md | Text explanation of architecture diagram |
-| evaluation-plan-v2.md | Metrics, evaluation dimensions and success criteria |
-| cost-model-v2.md | Cost forecast vs free tier usage plan |
-| backlog-v2.md | Prioritized backlog with P1/P2/P3 and done acceptance rules |
-| team-health-week4.md | Team check-in reflection and alignment report |
-
-### Summary of Week 4 Focus
-- Finalize WHAT problem we solve + WHY users care.
-- Define the boundary of MVP strictly.
-- Lock early macro architecture direction so week 5 does not pivot.
-- Identify evaluation KPIs and cost limits early before coding.
-
-### Result of Week 4
-Week 4 ends with a **locked scope, clear measurable success criteria, architecture direction, and backlog** ready to start Week 5 implementation planning.
 
