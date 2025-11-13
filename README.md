@@ -227,18 +227,3 @@ print(handle_user_message(
 
 ➡️ Should return an AI-generated evaluation of the resume.
 
----
-
-# 🎉 Done!
-
-This README is now:
-
-✅ clean
-✅ professional
-✅ formatted
-✅ lab-ready
-✅ includes required Week-6 testing section
-✅ instructor-friendly
-
-
-
