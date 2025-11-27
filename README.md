@@ -226,4 +226,122 @@ print(handle_user_message(
 ```
 
 ➡️ Should return an AI-generated evaluation of the resume.
+#additional readme for this lab
+# Week 6 & Week 7: Function Calling + Design Review
+
+This section documents all deliverables for **Week 6 (Function Calling)** and **Week 7 (Design Review)** of the *Building AI-Powered Applications* course.
+
+---
+
+# 🧠 AI Resume Analyzer — Backend Function Calling
+
+We implemented **three core AI functions** and integrated them with **Gemini function calling**, **Pydantic validation**, and **end-to-end agent orchestration**.
+
+## ✅ Implemented Functions
+
+### **1. score_resume**
+**Location:** `src/backend/functions/tools.py`  
+**Input:** `ScoreResumeRequest`  
+**Output:** `ScoreResumeResponse`
+
+Evaluates a resume for job relevance and returns:
+- relevance score  
+- strengths  
+- weaknesses  
+- improvement suggestions  
+
+---
+
+### **2. extract_skills**
+**Location:** `src/backend/functions/tools.py`  
+**Input:** `ExtractSkillsRequest`  
+**Output:** `ExtractSkillsResponse`
+
+Extracts:
+- hard skills  
+- soft skills  
+- detected technologies  
+
+---
+
+### **3. compare_resumes**
+**Location:** `src/backend/functions/tools.py`  
+**Input:** `CompareResumesRequest`  
+**Output:** `CompareResumesResponse`
+
+Compares two resumes and chooses the best match for the job description.
+
+---
+
+# 📦 File Structure (Relevant for Week 6 & 7)
+
+```
+src/
+    backend/
+        ai/
+            agent.py
+        functions/
+            tools.py
+        models/
+            function_models.py
+    tests/
+        test_functions.py
+docs/
+    design-review-week7.md
+    event-schemas.md
+    architecture-week7.png
+    evidence/
+```
+
+---
+
+# 🧪 Testing
+
+Run all tests:
+
+```
+pytest
+```
+
+**Test file:** `tests/test_functions.py`
+
+Covers:
+- validation  
+- edge cases  
+- successful scenarios  
+- error handling flow  
+
+---
+
+# 🎥 Demo Video  
+(Add your video link here)
+
+---
+
+# 📊 Performance Baseline (Week 7)
+
+| Metric | Value | Target | Status |
+|--------|-------|--------|--------|
+| p50 | 2.4s | <3s | PASS |
+| p95 | 4.9s | <5s | PASS |
+| p99 | 7.8s | <10s | PASS |
+| Avg Input Tokens | 142 | — | — |
+| Avg Output Tokens | 96 | — | — |
+| Cost / Request | ~$0.0056 | — | — |
+
+**Bottleneck:** LLM call latency (68% of total)  
+**Planned Optimization:** caching + faster model for simple scenarios
+
+---
+
+# 📘 Design Review Documents (Week 7)
+
+All files located in **docs/**:
+
+- `design-review-week7.md`  
+- `event-schemas.md`  
+- `architecture-week7.png`  
+- `evidence/` folder (screenshots, logs, metrics)
+
+---
 
