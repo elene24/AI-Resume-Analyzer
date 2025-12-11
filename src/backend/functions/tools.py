@@ -9,6 +9,9 @@ from src.backend.models.function_models import (
     CompareResumesResponse
 )
 
+# 🔥 ADD THIS IMPORT
+from src.backend.utils.cache import cached
+
 
 MIN_RESUME_CHARS = 5
 
@@ -16,6 +19,7 @@ MIN_RESUME_CHARS = 5
 # ------------------------------------------------------------
 # 1️⃣ score_resume
 # ------------------------------------------------------------
+@cached          # <-- Caching added
 def score_resume(request: ScoreResumeRequest) -> ScoreResumeResponse:
     """
     Score a resume against a job description.
@@ -38,6 +42,7 @@ def score_resume(request: ScoreResumeRequest) -> ScoreResumeResponse:
 # ------------------------------------------------------------
 # 2️⃣ extract_skills
 # ------------------------------------------------------------
+@cached          # <-- Caching added
 def extract_skills(request: ExtractSkillsRequest) -> ExtractSkillsResponse:
     """
     Extract soft skills, hard skills, and tools.
@@ -64,6 +69,7 @@ def extract_skills(request: ExtractSkillsRequest) -> ExtractSkillsResponse:
 # ------------------------------------------------------------
 # 3️⃣ compare_resumes
 # ------------------------------------------------------------
+@cached          # <-- Caching added
 def compare_resumes(request: CompareResumesRequest) -> CompareResumesResponse:
     """
     Compare resume A and B for a job.

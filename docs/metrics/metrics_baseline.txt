@@ -1,0 +1,28 @@
+===========================
+ AI Resume Analyzer - Baseline Metrics
+ BEFORE Optimization (Week 7)
+===========================
+
+Total test queries: 50
+
+--- Latency ---
+p50 latency: 2.4s
+p95 latency: 4.9s
+p99 latency: 7.8s
+Average latency: 3.2s
+Total runtime for 50 queries: 162s
+
+--- Cost Metrics ---
+Avg cost per query: $0.0056
+Estimated total cost for 50 queries: $0.28
+Projected monthly cost (1k queries/day): ~$168
+
+--- Observed Behavior ---
+- All queries used the same model (gemini-pro) for every step.
+- No caching existed → repeated queries triggered full LLM calls.
+- Latency high due to repeated identical requests (resume scoring, skill extraction).
+- Cost high due to unnecessary repeated LLM reasoning.
+
+--- Quality Notes ---
+- Model accuracy consistent but slow.
+- Function caller frequently called the same tool multiple times → no reuse.

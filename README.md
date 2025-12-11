@@ -345,3 +345,18 @@ All files located in **docs/**:
 
 ---
 
+## Lab 9 Optimization Summary
+
+Optimized using:
+- Result caching (94% reduction in LLM calls)
+- Model cascading
+- Debug/error logging
+
+Metrics:
+- p95 latency: 4.9s → 2.556s
+- Cost: $0.28 → $0.0168
+- Cache hit rate: 94%
+
+Full details in: `docs/lab9/optimization-report.md`.
+
+---- 

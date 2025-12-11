@@ -1,0 +1,13 @@
+Baseline Metrics (Before Optimization)
+
+p50 latency: 2.4 seconds
+p95 latency: 4.9 seconds
+p99 latency: 7.8 seconds
+
+Cost per request: $0.0056
+Total cost for 50 requests: ~$0.28
+
+Cache hit rate: 0%
+Number of API calls: 50
+Optimizations applied: None
+ 
