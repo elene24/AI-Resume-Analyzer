@@ -1,0 +1,15 @@
+Optimized Metrics (Caching Enabled)
+
+Total queries: 50
+Total time: 34.83 seconds
+Average latency: 0.697 seconds
+p95 latency: 2.556 seconds
+
+Cache hit rate: 94%
+API calls avoided: 47
+Actual Gemini API calls made: 3
+
+Baseline cost for 50 requests: ~$0.28
+Optimized cost (after caching): ~$0.0168
+
+Overall cost reduction: ~94%
