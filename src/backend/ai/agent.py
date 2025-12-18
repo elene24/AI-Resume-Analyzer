@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 import google.generativeai as genai
 
 # -------------------------------------------------------------------------
-# PROJECT ROOT FIX
+# PROJECT ROOT
 # -------------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(PROJECT_ROOT) not in sys.path:
@@ -43,25 +43,23 @@ load_dotenv()
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
 # -------------------------------------------------------------------------
-# LOGGING (LAB 9 REQUIREMENT)
+# LOGGING
 # -------------------------------------------------------------------------
 LOG_FILE = "logs/agent_metrics.csv"
 os.makedirs("logs", exist_ok=True)
 
 def log_event(event: dict):
-    """Append a single log row to agent_metrics.csv."""
     file_exists = os.path.isfile(LOG_FILE)
-    with open(LOG_FILE, "a", newline="") as f:
+    with open(LOG_FILE, "a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=event.keys())
         if not file_exists:
             writer.writeheader()
         writer.writerow(event)
 
 # -------------------------------------------------------------------------
-# CLEAN Pydantic schema → Gemini schema
+# TOOL SCHEMA CLEANER
 # -------------------------------------------------------------------------
 def convert_pydantic_to_gemini_schema(schema: dict) -> dict:
-    """Reduces Pydantic schema to what Gemini accepts."""
     allowed = {"type", "properties", "required"}
     cleaned = {k: v for k, v in schema.items() if k in allowed}
 
@@ -74,7 +72,7 @@ def convert_pydantic_to_gemini_schema(schema: dict) -> dict:
     return cleaned
 
 # -------------------------------------------------------------------------
-# TOOL DECLARATIONS FOR GEMINI
+# TOOL DECLARATIONS
 # -------------------------------------------------------------------------
 tools = [
     {
@@ -88,14 +86,14 @@ tools = [
             },
             {
                 "name": "extract_skills",
-                "description": "Extract hard and soft skills from a resume.",
+                "description": "Extract skills from a resume.",
                 "parameters": convert_pydantic_to_gemini_schema(
                     ExtractSkillsRequest.model_json_schema()
                 ),
             },
             {
                 "name": "compare_resumes",
-                "description": "Compare two resumes and choose the best fit.",
+                "description": "Compare two resumes.",
                 "parameters": convert_pydantic_to_gemini_schema(
                     CompareResumesRequest.model_json_schema()
                 ),
@@ -105,7 +103,7 @@ tools = [
 ]
 
 # -------------------------------------------------------------------------
-# LOCAL PYTHON FUNCTION HANDLERS
+# FUNCTION MAP
 # -------------------------------------------------------------------------
 FUNCTIONS = {
     "score_resume": (score_resume, ScoreResumeRequest),
@@ -114,49 +112,50 @@ FUNCTIONS = {
 }
 
 # -------------------------------------------------------------------------
-# MODEL CASCADING LOGIC
+# MODEL SELECTION (FIXED)
 # -------------------------------------------------------------------------
-def choose_model(agent_state, user_query):
-    return "models/gemini-1.5-pro"
-
+def choose_model():
+    # ✅ SAFE MODEL FOR v1beta
+    return "models/gemini-1.0-pro"
 
 # -------------------------------------------------------------------------
-# MAIN AGENT FUNCTION (CASCADING + LOGGING)
+# MAIN AGENT
 # -------------------------------------------------------------------------
 def chat_with_agent(user_message: str) -> Dict[str, Any]:
-    """
-    Run the agent flow:
-    1. Model decides whether to call a tool.
-    2. Local Python functions execute tool output.
-    3. Gemini produces a final user-facing answer.
-    """
 
-    # -----------------------------------------------------------
-    # PHASE 1 — TOOL SELECTION
-    # -----------------------------------------------------------
-    agent_state = "tool_selection"
-    model_name = choose_model(agent_state, user_message)
+    if not user_message or not user_message.strip():
+        return {"type": "error", "response": "Empty query"}
 
-    print(f"\n[Agent] Using model for tool selection: {model_name}")
+    model_name = choose_model()
+    print(f"\n[Agent] Using model: {model_name}")
+
+    model = genai.GenerativeModel(
+        model_name=model_name,
+        tools=tools
+    )
 
     start = time.time()
-    model = genai.GenerativeModel(model_name=model_name, tools=tools)
 
-    response = model.generate_content(
-        user_message,
-        tool_config={"function_calling_config": {"mode": "AUTO"}},
-    )
-    end = time.time()
+    try:
+        response = model.generate_content(
+            user_message,
+            tool_config={"function_calling_config": {"mode": "AUTO"}}
+        )
+    except Exception as e:
+        log_event({
+            "timestamp": time.time(),
+            "error": str(e),
+            "query_preview": user_message[:100]
+        })
+        return {"type": "error", "response": str(e)}
 
-    # log tool selection call
+    latency = time.time() - start
+
     log_event({
         "timestamp": time.time(),
-        "agent_state": agent_state,
-        "chosen_model": model_name,
-        "latency": end - start,
+        "latency": latency,
         "query_preview": user_message[:100],
-        "tokens_in": getattr(response.usage, "input_tokens", None),
-        "tokens_out": getattr(response.usage, "output_tokens", None),
+        "model": model_name
     })
 
     parts = response.candidates[0].content.parts
@@ -165,70 +164,19 @@ def chat_with_agent(user_message: str) -> Dict[str, Any]:
 
     part = parts[0]
 
-    # -----------------------------------------------------------
-    # PHASE 2 — FUNCTION CALL
-    # -----------------------------------------------------------
     if part.function_call:
         fn_name = part.function_call.name
-        raw_args = part.function_call.args
-
-        print(f"[Agent] Gemini selected tool: {fn_name}")
-        print("[Agent] Arguments:", raw_args)
+        args = part.function_call.args
 
         handler, InputModel = FUNCTIONS[fn_name]
-        parsed = InputModel(**raw_args)
+        parsed = InputModel(**args)
+        result = handler(parsed)
 
-        try:
-            result = handler(parsed)  # run python function
-            result_dict = result.model_dump()
+        followup = model.generate_content(json.dumps(result.model_dump()))
+        return {
+            "type": "final",
+            "tool_output": result.model_dump(),
+            "response": followup.text
+        }
 
-            print("\n[Agent] Tool output:", result_dict)
-
-            # -------------------------------------------------------
-            # PHASE 3 — TOOL FOLLOW-UP
-            # -------------------------------------------------------
-            agent_state = "tool_arguments"
-            model_name = choose_model(agent_state, user_message)
-            follow_model = genai.GenerativeModel(model_name=model_name)
-
-            start2 = time.time()
-            followup = follow_model.generate_content(
-                [{"text": json.dumps(result_dict)}]
-            )
-            end2 = time.time()
-
-            # log follow-up call
-            log_event({
-                "timestamp": time.time(),
-                "agent_state": agent_state,
-                "tool_called": fn_name,
-                "chosen_model": model_name,
-                "latency": end2 - start2,
-            })
-
-            return {
-                "type": "final",
-                "tool_output": result_dict,
-                "response": followup.text,
-            }
-
-        except Exception as e:
-            print("[Agent] ERROR running tool:", e)
-            agent_state = "error"
-
-            error_json = json.dumps({"error": str(e)})
-            fallback = model.generate_content([{"text": error_json}])
-
-            log_event({
-                "timestamp": time.time(),
-                "agent_state": "error",
-                "chosen_model": model_name,
-                "error": str(e),
-            })
-
-            return {"type": "error", "error_message": str(e), "response": fallback.text}
-
-    # -----------------------------------------------------------
-    # PHASE 4 — NORMAL TEXT (NO TOOL CALL)
-    # -----------------------------------------------------------
     return {"type": "text", "response": response.text}
