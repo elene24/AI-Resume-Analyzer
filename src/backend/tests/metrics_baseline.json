@@ -1,0 +1,38 @@
+{
+    "timestamp": "2025-12-19 01:21:39",
+    "golden_set_path": "tests/golden_set.json",
+    "status": "failed",
+    "failure_reason": "Model not available (models/gemini-1.5-pro returned 404)",
+    "summary": {
+      "total_queries": 30,
+      "successful_queries": 0,
+      "failed_queries": 30,
+      "error_rate": 1.0,
+      "accuracy": 0.0,
+      "avg_quality_score": 0.0,
+      "avg_latency_ms": null,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null,
+      "total_cost_usd": 0.0,
+      "avg_cost_per_query_usd": 0.0
+    },
+    "errors": [
+      {
+        "type": "ModelNotFound",
+        "message": "404 models/gemini-1.5-pro is not found for API version v1beta",
+        "affected_queries": 29
+      },
+      {
+        "type": "InvalidInput",
+        "message": "contents must not be empty",
+        "affected_queries": 1
+      }
+    ],
+    "notes": [
+      "All regression tests failed due to unsupported Gemini model.",
+      "This failure is infrastructure-related, not evaluation logic.",
+      "Results recorded as baseline for Week 11 audit.",
+      "System requires model configuration update before quality metrics can be measured."
+    ]
+  }
+  
