@@ -1,5 +1,4 @@
-import time
-import json
+import uvicorn
 import logging
 import random
 import os  # Added for Render compatibility
@@ -15,66 +14,52 @@ app = Flask(__name__)
 CORS(app, origins="*") 
 
 # ======================================================
-# Setup Audit Logger
+# Setup Logging
 # ======================================================
-logging.basicConfig(
-    filename="audit.log",
-    level=logging.INFO,
-    format="%(message)s"
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("ResumeAnalyzer")
+
+# ======================================================
+# FastAPI App Initialization
+# ======================================================
+app = FastAPI(title="ResumeAI Analyzer API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
-logger = logging.getLogger(__name__)
-
 
 # ======================================================
-# Fake Resume Functions (Simulate Real Tools)
+# The Logic
 # ======================================================
+@app.post("/analyze")
+async def analyze_endpoint(
+    resume_text: str = Form(...), 
+    job_description: str = Form(...)
+):
+    logger.info(f"Received resume ({len(resume_text)} chars) and JD.")
 
-def extract_resume_data(resume_text: str):
-    """Simulated tool: extract skills & experience."""
-    time.sleep(0.2)  # simulate work
-    return {
-        "skills": ["Python", "Machine Learning", "Data Analysis"],
-        "experience_years": 3
-    }
+    # --- 1. SMART NAME EXTRACTION ---
+    # We grab the first non-empty line of the resume, which is usually the Name.
+    lines = [line.strip() for line in resume_text.split('\n') if line.strip()]
+    candidate_name = "Analyzed Candidate" # Fallback
+    
+    if lines:
+        # Take the first line, clean it, and limit length to 30 chars
+        first_line = lines[0]
+        cleaned_name = "".join(c for c in first_line if c.isalnum() or c in (' ', '.', '-', "'"))
+        candidate_name = cleaned_name[:30].strip() or "Analyzed Candidate"
 
-
-def analyze_resume(resume_data: dict, job_description: str):
-    """Simulated tool: compute score."""
-    time.sleep(0.2)
-
-    score = 80 + random.randint(-5, 5)
-    missing = ["Docker", "Kubernetes"]
-
-    return {
-        "score": score,
-        "missing_skills": missing
-    }
-
-
-def generate_recommendations(analysis: dict):
-    time.sleep(0.1)
-    return "Add cloud technologies and measurable achievements."
-
-
-# ======================================================
-# Production Function Caller (Your Lab 8 Requirement)
-# ======================================================
-class ProductionFunctionCaller:
-    def __init__(self, cost_limit_usd=1.0, timeout_per_function=5):
-        self.total_cost = 0.0
-        self.cost_limit = cost_limit_usd
-        self.timeout = timeout_per_function
-
-    # --------------------------
-    # Retry Logic + Timeout
-    # --------------------------
-    @retry(
-        stop=stop_after_attempt(3),
-        wait=wait_exponential(multiplier=1, min=1, max=4),
-        retry=retry_if_exception_type((TimeoutError, ConnectionError))
+    # --- 2. Construct Prompt ---
+    prompt = (
+        f"You are an expert recruiter. Analyze this resume against the job description.\n"
+        f"JOB DESCRIPTION:\n{job_description}\n\n"
+        f"RESUME:\n{resume_text}\n\n"
+        f"Extract key skills and provide a match score using the score_resume tool."
     )
-    def execute_function(self, func, args):
-        start = time.time()
 
         # Fake timeout simulation
         if random.random() < 0.05:
@@ -147,16 +132,15 @@ class ProductionFunctionCaller:
                 "execution_time_ms": int((time.time() - start_time) * 1000)
             }
 
-        except Exception as e:
-            errors.append(str(e))
-            return {
-                "success": False,
-                "result": "Error processing resume.",
-                "cost_usd": round(self.total_cost, 4),
-                "functions_called": functions_called,
-                "errors": errors,
-                "execution_time_ms": int((time.time() - start_time) * 1000)
-            }
+    if ai_response.get("type") == "final" and "tool_output" in ai_response:
+        tool_data = ai_response["tool_output"]
+        final_data["match_score"] = tool_data.get("match_score", 0)
+        final_data["top_skills"] = tool_data.get("strengths", ["General"])[:3]
+        final_data["analysis"]["strengths"] = tool_data.get("strengths", [])
+        final_data["analysis"]["gaps"] = tool_data.get("weaknesses", [])
+        
+    elif ai_response.get("type") == "text":
+        final_data["analysis"]["strengths"] = [ai_response.get("response", "")]
 
 # ======================================================
 # NEW: API ENDPOINT (The Bridge to Vercel)

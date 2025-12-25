@@ -1,0 +1,48 @@
+timestamp,error,query_preview
+1766574893.5185168,"404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","You are an expert recruiter. Analyze this resume against the job description.
+JOB DESCRIPTION:
+Job D"
+1766574893.7616932,"404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","You are an expert recruiter. Analyze this resume against the job description.
+JOB DESCRIPTION:
+Job D"
+1766574894.441128,"404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","You are an expert recruiter. Analyze this resume against the job description.
+JOB DESCRIPTION:
+Job D"
+1766574894.7404182,"404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","You are an expert recruiter. Analyze this resume against the job description.
+JOB DESCRIPTION:
+Job D"
+1766575086.4762058,"404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag"
+1766575086.7355254,"404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag"
+1766575086.998678,"404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag"
+1766575087.2625399,"404 models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag"
+1766575430.6395166,"404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag"
+1766575430.9094093,"404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag"
+1766575431.1717396,"404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag"
+1766575604.7264838,"404 models/gemini-1.5-flash-001 is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag"
+1766575604.9549797,"404 models/gemini-1.5-flash-001 is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag"
+1766575605.64349,"404 models/gemini-1.5-flash-001 is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.","CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag"
+1766575811.0034878,3.921969175338745,"CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag",models/gemini-2.5-flash
+1766575814.6203122,3.5944221019744873,"CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag",models/gemini-2.5-flash
+1766575816.4930217,1.855423927307129,"CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag",models/gemini-2.5-flash
+1766576126.9268143,5.845916748046875,"CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag",models/gemini-2.5-flash
+1766576129.2576942,2.3151957988739014,"CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag",models/gemini-2.5-flash
+1766576131.432417,2.159909963607788,"CONTEXT: You are a strict data extraction engine. You are NOT a chatbot.
+TASK: Analyze the RESUME ag",models/gemini-2.5-flash
+1766576298.7214708,5.841378450393677,models/gemini-2.5-flash
+1766576301.1602626,2.4208028316497803,models/gemini-2.5-flash
+1766576304.273518,3.090867519378662,models/gemini-2.5-flash
