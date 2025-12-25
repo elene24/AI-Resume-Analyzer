@@ -67,23 +67,7 @@ def chat_with_agent(user_message: str) -> Dict[str, Any]:
         response = client.models.generate_content(
             model=MODEL,
             contents=user_message,
-            tools=TOOLS,
         )
-
-        part = response.candidates[0].content.parts[0]
-
-        # Tool call?
-        if part.function_call:
-            args = dict(part.function_call.args)
-            result = safe_score_resume(args)
-
-            return {
-                "type": "final",
-                "tool_output": result,
-                "response": "Resume analysis complete."
-            }
-
         return {"type": "text", "response": response.text}
-
     except Exception as e:
         return {"type": "error", "response": str(e)}
