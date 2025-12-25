@@ -2,7 +2,17 @@ import time
 import json
 import logging
 import random
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+import os  # Added for Render compatibility
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type 
+
+from flask import Flask, request, jsonify  # Added for Web Support
+from flask_cors import CORS  # Added for Vercel Support
+
+app = Flask(__name__)
+
+# This allows your Vercel frontend to talk to this Render backend
+# During testing, you can use "*" to allow everything, then put your Vercel URL here later
+CORS(app, origins="*") 
 
 # ======================================================
 # Setup Audit Logger
@@ -90,7 +100,7 @@ class ProductionFunctionCaller:
             raise Exception(f"Cost limit ${self.cost_limit} exceeded!")
 
     # ======================================================
-    # MAIN EXECUTION
+    # MAIN EXECUTION LOGIC
     # ======================================================
     def run(self, resume_text: str, job_description: str):
         start_time = time.time()
@@ -148,16 +158,30 @@ class ProductionFunctionCaller:
                 "execution_time_ms": int((time.time() - start_time) * 1000)
             }
 
-
 # ======================================================
-# RUN MAIN
+# NEW: API ENDPOINT (The Bridge to Vercel)
 # ======================================================
-if __name__ == "__main__":
-    resume = "Experienced data scientist skilled in Python, ML, and analytics."
-    job = "Looking for ML Engineer with cloud and Docker experience."
 
+@app.route('/analyze', methods=['POST'])
+def analyze_api():
+    # This receives the data from your frontend
+    data = request.get_json()
+    resume = data.get("resume_text", "")
+    job = data.get("job_description", "")
+    
     analyzer = ProductionFunctionCaller()
     output = analyzer.run(resume, job)
+    
+    return jsonify(output)
 
-    print("\n=== FINAL OUTPUT ===")
-    print(json.dumps(output, indent=4))
+@app.route('/')
+def home():
+    return "Resume Analyzer Backend is Running!"
+
+# ======================================================
+# RUN MAIN (Updated for Render)
+# ======================================================
+if __name__ == "__main__":
+    # Render uses the PORT environment variable
+    port = int(os.environ.get("PORT", 8000))
+    app.run(host='0.0.0.0', port=port)
