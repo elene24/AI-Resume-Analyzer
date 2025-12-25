@@ -19,24 +19,6 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 # -------------------------------------------------------------------------
-# IMPORT FUNCTIONS
-# -------------------------------------------------------------------------
-from src.backend.functions.tools import (
-    score_resume,
-    extract_skills,
-    compare_resumes,
-)
-
-# -------------------------------------------------------------------------
-# IMPORT MODELS
-# -------------------------------------------------------------------------
-from src.backend.models.function_models import (
-    ScoreResumeRequest,
-    ExtractSkillsRequest,
-    CompareResumesRequest,
-)
-
-# -------------------------------------------------------------------------
 # ENV + GEMINI CONFIG
 # -------------------------------------------------------------------------
 load_dotenv()
@@ -49,30 +31,58 @@ LOG_FILE = "logs/agent_metrics.csv"
 os.makedirs("logs", exist_ok=True)
 
 def log_event(event: dict):
-    file_exists = os.path.isfile(LOG_FILE)
-    with open(LOG_FILE, "a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=event.keys())
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow(event)
+    try:
+        with open(LOG_FILE, "a", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=event.keys())
+            if not os.path.isfile(LOG_FILE):
+                writer.writeheader()
+            writer.writerow(event)
+    except Exception:
+        pass 
 
 # -------------------------------------------------------------------------
-# TOOL SCHEMA CLEANER
+# ✅ SAFE LOCAL TOOL (PURE DICTIONARY VERSION)
 # -------------------------------------------------------------------------
-def convert_pydantic_to_gemini_schema(schema: dict) -> dict:
-    allowed = {"type", "properties", "required"}
-    cleaned = {k: v for k, v in schema.items() if k in allowed}
+def safe_score_resume(args: dict) -> dict:
+    """
+    Calculates score using ONLY standard Python dictionaries.
+    No Pydantic objects = No Serialization Errors.
+    """
+    try:
+        # 1. Safely extract strings
+        res_text = args.get("resume_text", "").lower()
+        jd_text = args.get("job_description", "").lower()
+        
+        # 2. Extract Keywords (Simple logic)
+        common = {"and", "the", "to", "in", "of", "a", "for", "with", "is", "on"}
+        jd_words = set([w.strip(".,") for w in jd_text.split() if len(w) > 3])
+        jd_keywords = [w for w in jd_words if w not in common]
+        
+        # 3. Calculate Match
+        matches = [w for w in jd_keywords if w in res_text]
+        score = 0
+        if jd_keywords:
+            score = (len(matches) / len(jd_keywords)) * 100
+            score = min(round(score * 1.5, 1), 98.5)
 
-    if "properties" in cleaned:
-        for key, val in cleaned["properties"].items():
-            if isinstance(val, dict):
-                cleaned["properties"][key] = {
-                    k: v for k, v in val.items() if k in allowed or k == "type"
-                }
-    return cleaned
+        # 4. Return PURE DICT
+        return {
+            "match_score": score,
+            "strengths": matches[:5] if matches else ["General fit"],
+            "weaknesses": [w for w in jd_keywords if w not in res_text][:5],
+            "suggestions": ["Add missing keywords from JD"]
+        }
+    except Exception as e:
+        print(f"Calculation Error: {e}")
+        return {
+            "match_score": 0,
+            "strengths": ["Error calculating"],
+            "weaknesses": [],
+            "suggestions": []
+        }
 
 # -------------------------------------------------------------------------
-# TOOL DECLARATIONS
+# TOOL DEFINITIONS (Hardcoded Schema to avoid Import errors)
 # -------------------------------------------------------------------------
 tools = [
     {
@@ -80,103 +90,66 @@ tools = [
             {
                 "name": "score_resume",
                 "description": "Score a resume for a job description.",
-                "parameters": convert_pydantic_to_gemini_schema(
-                    ScoreResumeRequest.model_json_schema()
-                ),
-            },
-            {
-                "name": "extract_skills",
-                "description": "Extract skills from a resume.",
-                "parameters": convert_pydantic_to_gemini_schema(
-                    ExtractSkillsRequest.model_json_schema()
-                ),
-            },
-            {
-                "name": "compare_resumes",
-                "description": "Compare two resumes.",
-                "parameters": convert_pydantic_to_gemini_schema(
-                    CompareResumesRequest.model_json_schema()
-                ),
-            },
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "resume_text": {"type": "string"},
+                        "job_description": {"type": "string"}
+                    },
+                    "required": ["resume_text", "job_description"]
+                },
+            }
         ]
     }
 ]
 
 # -------------------------------------------------------------------------
-# FUNCTION MAP
-# -------------------------------------------------------------------------
-FUNCTIONS = {
-    "score_resume": (score_resume, ScoreResumeRequest),
-    "extract_skills": (extract_skills, ExtractSkillsRequest),
-    "compare_resumes": (compare_resumes, CompareResumesRequest),
-}
-
-# -------------------------------------------------------------------------
-# MODEL SELECTION (FIXED)
-# -------------------------------------------------------------------------
-def choose_model():
-    # ✅ SAFE MODEL FOR v1beta
-    return "models/gemini-1.0-pro"
-
-# -------------------------------------------------------------------------
 # MAIN AGENT
 # -------------------------------------------------------------------------
 def chat_with_agent(user_message: str) -> Dict[str, Any]:
-
     if not user_message or not user_message.strip():
         return {"type": "error", "response": "Empty query"}
 
-    model_name = choose_model()
+    # Use the model that we know works for you
+    model_name = "models/gemini-2.5-flash"
     print(f"\n[Agent] Using model: {model_name}")
 
-    model = genai.GenerativeModel(
-        model_name=model_name,
-        tools=tools
-    )
-
-    start = time.time()
-
+    model = genai.GenerativeModel(model_name=model_name, tools=tools)
+    
     try:
+        # 1. Ask Gemini
         response = model.generate_content(
             user_message,
             tool_config={"function_calling_config": {"mode": "AUTO"}}
         )
-    except Exception as e:
-        log_event({
-            "timestamp": time.time(),
-            "error": str(e),
-            "query_preview": user_message[:100]
-        })
-        return {"type": "error", "response": str(e)}
+        
+        parts = response.candidates[0].content.parts
+        if not parts:
+            return {"type": "text", "response": response.text}
 
-    latency = time.time() - start
+        part = parts[0]
 
-    log_event({
-        "timestamp": time.time(),
-        "latency": latency,
-        "query_preview": user_message[:100],
-        "model": model_name
-    })
+        # 2. Check for Function Call
+        if part.function_call:
+            fn_name = part.function_call.name
+            # Convert strange Google Maps arguments to a plain Python dict
+            args = dict(part.function_call.args)
+            
+            # 3. Execute Tool directly (No object conversion)
+            if fn_name == "score_resume":
+                result_dict = safe_score_resume(args)
+            else:
+                result_dict = {"error": f"Tool {fn_name} not implemented"}
 
-    parts = response.candidates[0].content.parts
-    if not parts:
+            # 4. Return Results
+            return {
+                "type": "final",
+                "tool_output": result_dict,
+                "response": "Analysis Complete."
+            }
+
         return {"type": "text", "response": response.text}
 
-    part = parts[0]
-
-    if part.function_call:
-        fn_name = part.function_call.name
-        args = part.function_call.args
-
-        handler, InputModel = FUNCTIONS[fn_name]
-        parsed = InputModel(**args)
-        result = handler(parsed)
-
-        followup = model.generate_content(json.dumps(result.model_dump()))
-        return {
-            "type": "final",
-            "tool_output": result.model_dump(),
-            "response": followup.text
-        }
-
-    return {"type": "text", "response": response.text}
+    except Exception as e:
+        print(f"Agent Error: {e}")
+        return {"type": "error", "response": str(e)}

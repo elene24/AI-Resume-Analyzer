@@ -1,163 +1,96 @@
-import time
-import json
+import uvicorn
 import logging
-import random
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+from fastapi import FastAPI, Form, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from backend.ai.agent import chat_with_agent
 
 # ======================================================
-# Setup Audit Logger
+# Setup Logging
 # ======================================================
-logging.basicConfig(
-    filename="audit.log",
-    level=logging.INFO,
-    format="%(message)s"
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("ResumeAnalyzer")
+
+# ======================================================
+# FastAPI App Initialization
+# ======================================================
+app = FastAPI(title="ResumeAI Analyzer API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
-logger = logging.getLogger(__name__)
-
 
 # ======================================================
-# Fake Resume Functions (Simulate Real Tools)
+# The Logic
 # ======================================================
+@app.post("/analyze")
+async def analyze_endpoint(
+    resume_text: str = Form(...), 
+    job_description: str = Form(...)
+):
+    logger.info(f"Received resume ({len(resume_text)} chars) and JD.")
 
-def extract_resume_data(resume_text: str):
-    """Simulated tool: extract skills & experience."""
-    time.sleep(0.2)  # simulate work
-    return {
-        "skills": ["Python", "Machine Learning", "Data Analysis"],
-        "experience_years": 3
-    }
+    # --- 1. SMART NAME EXTRACTION ---
+    # We grab the first non-empty line of the resume, which is usually the Name.
+    lines = [line.strip() for line in resume_text.split('\n') if line.strip()]
+    candidate_name = "Analyzed Candidate" # Fallback
+    
+    if lines:
+        # Take the first line, clean it, and limit length to 30 chars
+        first_line = lines[0]
+        cleaned_name = "".join(c for c in first_line if c.isalnum() or c in (' ', '.', '-', "'"))
+        candidate_name = cleaned_name[:30].strip() or "Analyzed Candidate"
 
-
-def analyze_resume(resume_data: dict, job_description: str):
-    """Simulated tool: compute score."""
-    time.sleep(0.2)
-
-    score = 80 + random.randint(-5, 5)
-    missing = ["Docker", "Kubernetes"]
-
-    return {
-        "score": score,
-        "missing_skills": missing
-    }
-
-
-def generate_recommendations(analysis: dict):
-    time.sleep(0.1)
-    return "Add cloud technologies and measurable achievements."
-
-
-# ======================================================
-# Production Function Caller (Your Lab 8 Requirement)
-# ======================================================
-class ProductionFunctionCaller:
-    def __init__(self, cost_limit_usd=1.0, timeout_per_function=5):
-        self.total_cost = 0.0
-        self.cost_limit = cost_limit_usd
-        self.timeout = timeout_per_function
-
-    # --------------------------
-    # Retry Logic + Timeout
-    # --------------------------
-    @retry(
-        stop=stop_after_attempt(3),
-        wait=wait_exponential(multiplier=1, min=1, max=4),
-        retry=retry_if_exception_type((TimeoutError, ConnectionError))
+    # --- 2. Construct Prompt ---
+    prompt = (
+        f"You are an expert recruiter. Analyze this resume against the job description.\n"
+        f"JOB DESCRIPTION:\n{job_description}\n\n"
+        f"RESUME:\n{resume_text}\n\n"
+        f"Extract key skills and provide a match score using the score_resume tool."
     )
-    def execute_function(self, func, args):
-        start = time.time()
 
-        # Fake timeout simulation
-        if random.random() < 0.05:
-            raise TimeoutError("Simulated timeout")
+    try:
+        # --- 3. Call AI Agent ---
+        ai_response = chat_with_agent(prompt)
+        logger.info("AI Agent finished processing.")
 
-        result = func(**args)
+    except Exception as e:
+        logger.error(f"AI Agent failed: {e}")
+        return {
+            "candidate_name": candidate_name,
+            "match_score": 0,
+            "top_skills": ["Error"],
+            "analysis": {"strengths": [], "gaps": [str(e)]}
+        }
 
-        # Track cost per function
-        self.total_cost += 0.02
+    # --- 4. Format Response ---
+    final_data = {
+        "candidate_name": candidate_name, # <--- We insert the extracted name here
+        "match_score": 0,
+        "top_skills": ["General"],
+        "analysis": {
+            "strengths": ["Analysis pending"],
+            "gaps": ["No specific data returned"]
+        }
+    }
 
-        logger.info(json.dumps({
-            "timestamp": time.time(),
-            "function": func.__name__,
-            "args": args,
-            "result": str(result),
-            "cost": 0.02
-        }))
+    if ai_response.get("type") == "final" and "tool_output" in ai_response:
+        tool_data = ai_response["tool_output"]
+        final_data["match_score"] = tool_data.get("match_score", 0)
+        final_data["top_skills"] = tool_data.get("strengths", ["General"])[:3]
+        final_data["analysis"]["strengths"] = tool_data.get("strengths", [])
+        final_data["analysis"]["gaps"] = tool_data.get("weaknesses", [])
+        
+    elif ai_response.get("type") == "text":
+        final_data["analysis"]["strengths"] = [ai_response.get("response", "")]
 
-        return result
-
-    def check_cost(self):
-        if self.total_cost >= self.cost_limit:
-            raise Exception(f"Cost limit ${self.cost_limit} exceeded!")
-
-    # ======================================================
-    # MAIN EXECUTION
-    # ======================================================
-    def run(self, resume_text: str, job_description: str):
-        start_time = time.time()
-        errors = []
-        functions_called = []
-
-        try:
-            # 1 Extract
-            self.check_cost()
-            data = self.execute_function(
-                extract_resume_data,
-                {"resume_text": resume_text}
-            )
-            functions_called.append("extract_resume_data")
-
-            # 2 Analyze
-            self.check_cost()
-            analysis = self.execute_function(
-                analyze_resume,
-                {"resume_data": data, "job_description": job_description}
-            )
-            functions_called.append("analyze_resume")
-
-            # 3 Recommend
-            self.check_cost()
-            recommendation = self.execute_function(
-                generate_recommendations,
-                {"analysis": analysis}
-            )
-            functions_called.append("generate_recommendations")
-
-            final_output = {
-                "overall_score": analysis["score"],
-                "missing_skills": analysis["missing_skills"],
-                "recommendations": recommendation
-            }
-
-            return {
-                "success": True,
-                "result": final_output,
-                "cost_usd": round(self.total_cost, 4),
-                "functions_called": functions_called,
-                "errors": [],
-                "execution_time_ms": int((time.time() - start_time) * 1000)
-            }
-
-        except Exception as e:
-            errors.append(str(e))
-            return {
-                "success": False,
-                "result": "Error processing resume.",
-                "cost_usd": round(self.total_cost, 4),
-                "functions_called": functions_called,
-                "errors": errors,
-                "execution_time_ms": int((time.time() - start_time) * 1000)
-            }
-
+    return final_data
 
 # ======================================================
-# RUN MAIN
+# Run Server
 # ======================================================
 if __name__ == "__main__":
-    resume = "Experienced data scientist skilled in Python, ML, and analytics."
-    job = "Looking for ML Engineer with cloud and Docker experience."
-
-    analyzer = ProductionFunctionCaller()
-    output = analyzer.run(resume, job)
-
-    print("\n=== FINAL OUTPUT ===")
-    print(json.dumps(output, indent=4))
+    uvicorn.run(app, host="127.0.0.1", port=8000)

@@ -103,7 +103,6 @@ cp .env.example .env
 │
 ├── src/
 │   ├── backend/
-│   ├── frontend/
 │   ├── scripts/
 │   └── tests/
 │
@@ -111,6 +110,7 @@ cp .env.example .env
 ├── .gitignore
 ├── LICENSE
 ├── README.md
+|── frontend/
 └── requirements.txt
 ```
 
@@ -360,3 +360,54 @@ Metrics:
 Full details in: `docs/lab9/optimization-report.md`.
 
 ---- 
+# ⚙️ **Installation & Running**
+
+
+### **2. Installation**
+
+**Step 1: Clone the repository**
+```bash
+git clone [https://github.com/your-org/ai-resume-analyzer.git](https://github.com/your-org/ai-resume-analyzer.git)
+
+```
+**Step 2: Install Backend Dependencies**
+
+```bash
+# From the root directory
+pip install -r requirements.txt
+
+```
+
+**Step 3: Install Frontend Dependencies**
+
+```bash
+cd src/frontend
+npm install
+cd ../..
+
+
+
+---
+
+### **3. How to Run**
+
+You need **two separate terminals**.
+
+**Terminal 1: Backend**
+
+```bash
+cd src/backend
+python resume_analyzer_main.py
+
+```
+
+**Terminal 2: Frontend**
+
+```bash
+cd src/frontend
+npm run dev
+
+
+```
+
+```
