@@ -1,59 +1,44 @@
 from src.backend.utils.cache import cached
-from .gemini_client import get_gemini_client
+from src.backend.providers.llm_engine import get_router
 
 import os
 os.environ["DISABLE_CACHE"] = "1"
 
+router = get_router()
+
 # -------------------------------
-# MODEL CASCADING
+# MODEL CASCADING (kept as intent routing)
 # -------------------------------
 
 def pick_model(message: str) -> str:
     msg = message.lower()
 
-    # Cheap model for simple tasks
     if len(msg) < 300 or "summarize" in msg or "extract" in msg:
-        return "models/gemini-2.5-flash"
+        return "fast"
 
-    # Complex resume processing → high-quality model
     if "resume" in msg or "compare" in msg or "score" in msg:
-        return "models/gemini-2.5-pro"
+        return "quality"
 
-    # Default fallback
-    return "models/gemini-2.5-flash"
+    return "fast"
 
 # -------------------------------
-# CACHED LLM CALL
+# CACHED MULTI-VENDOR CALL
 # -------------------------------
 
 @cached
-def call_gemini(model: str, contents: str) -> str:
-    client = get_gemini_client()
-
-    response = client.models.generate_content(
-        model=model,
-        contents=contents,
-    )
-
-    return getattr(response, "text", str(response))
-
-
+def call_llm(contents: str) -> str:
+    result = router.generate(contents)
+    return result.content
 
 # -------------------------------
 # PUBLIC ENTRYPOINT
 # -------------------------------
+
 def handle_user_message(user_message: str) -> str:
-    # Debug print — shows which model is chosen
-    model = pick_model(user_message)
-    print("USING MODEL:", model)
+    print("ROUTER MODE:", pick_model(user_message))
 
     try:
-        # Actual Gemini call (cached)
-        result = call_gemini(model, user_message)
-        return result or "⚠️ No response text returned."
-    
+        return call_llm(user_message) or "⚠️ No response text returned."
     except Exception as e:
-        # SHOW the real error — do NOT hide it
         print("ERROR INSIDE handle_user_message():", e)
         raise
- 
