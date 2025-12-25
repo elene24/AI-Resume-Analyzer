@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Dict, Any
 
 from dotenv import load_dotenv
-import google as genai
+import google.generativeai as genai
 
 # -------------------------------------------------------------------------
 # PROJECT ROOT
@@ -22,12 +22,7 @@ if str(PROJECT_ROOT) not in sys.path:
 # ENV + GEMINI CONFIG
 # -------------------------------------------------------------------------
 load_dotenv()
-client = genai.Client(api_key=api_key)
-resp = client.models.generate_content(
-    model="models/gemini-2.5-flash",
-    contents=prompt
-)
-text = getattr(resp, "text", str(resp))
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
 
 # -------------------------------------------------------------------------
