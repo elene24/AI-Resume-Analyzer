@@ -1,5 +1,5 @@
+fastapi==0.127.0
+uvicorn==0.40.0
+python-dotenv==1.2.1
 openai>=1.0.0
-fastapi>=0.104.0
-uvicorn
-python-dotenv
-google-genai
+google-genai==1.56.0
