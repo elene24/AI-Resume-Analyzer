@@ -9,9 +9,11 @@ from src.backend.models.function_models import (
     CompareResumesResponse
 )
 
-# 🔥 ADD THIS IMPORT
 from src.backend.utils.cache import cached
 
+# 🔥 ADD ROUTER
+from src.backend.providers.llm_engine import get_router
+router = get_router()
 
 MIN_RESUME_CHARS = 5
 
@@ -19,77 +21,93 @@ MIN_RESUME_CHARS = 5
 # ------------------------------------------------------------
 # 1️⃣ score_resume
 # ------------------------------------------------------------
-@cached          # <-- Caching added
+@cached
 def score_resume(request: ScoreResumeRequest) -> ScoreResumeResponse:
-    """
-    Score a resume against a job description.
-    Week 6: mock scoring logic.
-    """
 
     if len(request.resume_text.strip()) < MIN_RESUME_CHARS:
         raise ValueError("Resume text is too short to evaluate.")
 
-    # Mock scoring
-    return ScoreResumeResponse(
-        overall_score=82,
-        skill_match=78,
-        experience_match=75,
-        education_match=88,
-        missing_skills=["Docker", "Kubernetes", "GraphQL"]
-    )
+    prompt = f"""
+You are an HR AI.
+Score this resume vs job description.
+
+RESUME:
+{request.resume_text}
+
+JOB:
+{request.job_description}
+
+Return JSON:
+overall_score (0-100)
+skill_match
+experience_match
+education_match
+missing_skills (list)
+"""
+
+    result = router.generate(prompt)
+    data = eval(result.content)   # model returns JSON
+
+    return ScoreResumeResponse(**data)
 
 
 # ------------------------------------------------------------
 # 2️⃣ extract_skills
 # ------------------------------------------------------------
-@cached          # <-- Caching added
+@cached
 def extract_skills(request: ExtractSkillsRequest) -> ExtractSkillsResponse:
-    """
-    Extract soft skills, hard skills, and tools.
-    Week 6: mock logic.
-    """
 
-    text = request.resume_text.lower().strip()
-
+    text = request.resume_text.strip()
     if len(text) < 5:
         raise ValueError("Resume text too short to extract skills from.")
 
-    # Mock extracted skills
-    hard = ["Python", "SQL", "Machine Learning"]
-    soft = ["Teamwork", "Problem Solving", "Communication"]
-    tools = ["Git", "Docker", "TensorFlow"]
+    prompt = f"""
+Extract skills from this resume.
 
-    return ExtractSkillsResponse(
-        hard_skills=hard,
-        soft_skills=soft,
-        tools=tools
-    )
+RESUME:
+{text}
+
+Return JSON:
+hard_skills
+soft_skills
+tools
+"""
+
+    result = router.generate(prompt)
+    data = eval(result.content)
+
+    return ExtractSkillsResponse(**data)
 
 
 # ------------------------------------------------------------
 # 3️⃣ compare_resumes
 # ------------------------------------------------------------
-@cached          # <-- Caching added
+@cached
 def compare_resumes(request: CompareResumesRequest) -> CompareResumesResponse:
-    """
-    Compare resume A and B for a job.
-    Week 6: mock comparison logic.
-    """
 
-    if (
-        len(request.resume_a.strip()) < MIN_RESUME_CHARS
-        or len(request.resume_b.strip()) < MIN_RESUME_CHARS
-    ):
+    if len(request.resume_a.strip()) < MIN_RESUME_CHARS or len(request.resume_b.strip()) < MIN_RESUME_CHARS:
         raise ValueError("Both resumes must contain enough text.")
 
-    # Mock comparison results
-    score_a = 85
-    score_b = 73
-    better = "resume_a" if score_a >= score_b else "resume_b"
+    prompt = f"""
+Compare two resumes for the job.
 
-    return CompareResumesResponse(
-        better_candidate=better,
-        reasoning="Resume A appears more aligned with the job description (mock logic).",
-        score_a=score_a,
-        score_b=score_b
-    )
+JOB:
+{request.job_description}
+
+RESUME A:
+{request.resume_a}
+
+RESUME B:
+{request.resume_b}
+
+Return JSON:
+better_candidate (resume_a or resume_b)
+reasoning
+score_a
+score_b
+"""
+
+    result = router.generate(prompt)
+    data = eval(result.content)
+
+    return CompareResumesResponse(**data)
