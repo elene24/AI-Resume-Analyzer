@@ -3,6 +3,9 @@ import * as ToastPrimitives from "@radix-ui/react-toast";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import clsx from "clsx";
+function cn(...inputs: (string | undefined | false | null)[]) {
+  return inputs.filter(Boolean).join(" ")
+}
 
 const ToastProvider = ToastPrimitives.Provider;
 
