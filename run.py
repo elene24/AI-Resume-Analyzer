@@ -4,10 +4,10 @@ from src.backend.functions import tools
 
 app = FastAPI(title="Resume AI API")
 
-app.include_router(router)
 
 
-app = FastAPI(title="Resume AI API")
+
+
 
 @app.get("/")
 def health():
