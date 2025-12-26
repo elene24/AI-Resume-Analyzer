@@ -411,3 +411,96 @@ npm run dev
 ```
 
 ```
+
+---
+
+# 🧪 Lab 11 — Model Cascading & Fallback Routing
+## 📌 Goal
+
+Implement a production-grade AI inference layer that supports:
+
+• Multiple LLM providers  
+• Automatic retry & fallback  
+• Model cascading (cheap vs high-quality models)  
+• Cost and latency tracking  
+• Cached responses  
+
+---
+
+## 🧠 Core Features
+
+| Feature | Implementation |
+|--------|---------------|
+| Provider abstraction | `LLMProvider` base class |
+| Multi-provider support | OpenAI + Anthropic + Gemini |
+| Fallback routing | `SimpleRouter` with retry & backoff |
+| Model cascading | Auto-select cheap or pro models |
+| Caching | `@cached` decorator |
+| Cost tracking | Token-based price calculation |
+| Public deployment | Render backend + Vercel frontend |
+
+---
+
+## 🏗 Architecture
+
+Client
+↓
+Frontend (React / Vite)
+↓
+FastAPI Backend
+↓
+LLM Router (fallback + retry)
+↓
+LLM Providers (Gemini / OpenAI / Anthropic)
+
+
+---
+
+## 🔁 Model Cascading Logic
+
+| Request Type | Selected Model |
+|-------------|----------------|
+| Short / extract / summarize | Gemini Flash |
+| Resume scoring / compare | Gemini Pro |
+| Backup models | OpenAI / Anthropic |
+
+---
+
+## 📂 Project Structure
+
+frontend/
+src/backend/
+├ ai/ → LLM agents & Gemini client
+├ providers/ → Provider implementations
+├ functions/ → Resume analysis tools
+├ router.py → Fallback router
+└ base_provider.py
+requirements.txt
+run.py / backend_main.py
+
+
+---
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Purpose |
+|------|---------|--------|
+| POST | /score | Score resume |
+| POST | /extract | Extract skills |
+| POST | /compare | Compare resumes |
+| POST | /ask | General AI prompt |
+
+---
+
+## 🚀 Deployment
+
+| Layer | Platform |
+|-----|---------|
+| Backend | Render |
+| Frontend | Vercel |
+| LLM | Google Gemini |
+
+---
+
+
+
